@@ -1,1 +1,41 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy policy — MarikoChat</title><style>body{margin:0;background:#10111c;color:#f5f1ff;font:16px/1.7 system-ui}main{max-width:760px;margin:6vh auto;padding:32px}a{color:#c3a7ff}p,li{color:#ded8ef}h2{margin-top:32px}</style><style>html{min-height:100%}body{min-height:100vh;background:linear-gradient(90deg,rgba(9,10,25,.92),rgba(9,10,25,.65)),url("background.jpg") center center / cover fixed no-repeat!important} .card{background:rgba(20,18,38,.82)!important;backdrop-filter:blur(8px)} main{border-radius:22px} @media(max-width:600px){body{background-position:65% center!important}main{padding:24px!important}}</style></head><body><main><a href="en.html">← MarikoChat</a> · <a href="privacy.html">Русский</a><h1>Privacy policy</h1><p>Contact: <a href="mailto:marikochatofficial@gmail.com">marikochatofficial@gmail.com</a></p><h2>Data processed and purpose</h2><p>MarikoChat is a Windows application that combines live-stream chats. When connecting YouTube, the app opens Google authorization in the system browser and receives access tokens. It uses the YouTube Data API to identify the channel and live broadcast, retrieve and display messages, send messages to a verified chat, and perform supported moderation actions requested by the user.</p><p>The <code>https://www.googleapis.com/auth/youtube.force-ssl</code> permission provides broad YouTube access, described on Google’s consent screen. MarikoChat requests it for live-chat and moderation features, not to manage videos or captions.</p><p>Chat processing may include channel and broadcast identifiers, author identifiers, names and roles, message content and timestamps, and moderation action details. When other platforms are connected, the app processes data needed for their chats and selected features.</p><h2>Storage and sharing</h2><p>Settings, authorization data, and local history are stored on the user’s computer. Windows secure storage is used for tokens when available. Data needed to operate features is sent to the relevant platforms, including Google and YouTube. When the semantic game is used, pairs of words may be sent to RusVectores for comparison.</p><p>In version 1.9.131, the local YouTube message and action archive is configured to remove entries older than 28 days at startup and while the app is running, and to remove YouTube entries when signing out in the app. Cleanup depends on the app and file system operating successfully; separate deletion markers may remain. Do not remove data for other platforms if you need it.</p><h2>Disconnect and deletion</h2><p>To disconnect YouTube, sign out in MarikoChat settings. You can also revoke access in <a href="https://myaccount.google.com/permissions">Google account connections</a>. Revoking Google access and deleting local data are separate actions. To remove local data for all platforms, use the installer’s settings reset option; save any data you need first.</p><h2>Google and YouTube</h2><p>Use and transfer of information received from Google APIs must comply with the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including Limited Use requirements. YouTube use is also subject to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p><h2>Contact</h2><p>For questions and data requests: <a href="mailto:marikochatofficial@gmail.com">marikochatofficial@gmail.com</a>.</p></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0912">
+  <meta name="description" content="Preliminary privacy and data notice for MarikoChat 1.9.132.">
+  <title>Privacy — MarikoChat 1.9.132</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <video class="scene-video" autoplay muted loop playsinline aria-hidden="true"><source src="sakura-background.mp4" type="video/mp4"></video>
+  <div class="scene-shade" aria-hidden="true"></div>
+  <main class="wrap privacy-wrap">
+    <a class="privacy-back" href="en.html">← MarikoChat</a> · <a href="privacy.html" lang="ru">Русский</a>
+    <h1>Privacy</h1>
+    <p class="microcopy">Preliminary notice for current build 1.9.132 · updated 4 November 2026</p>
+    <div class="privacy-note"><b>Scope.</b> The MarikoChat.exe download link was checked: the file is 264,584,192 bytes and its SHA-256 matches the verified 1.9.132 build. A full audit of network requests and all Windows runtime behavior is not complete. Do not connect accounts containing sensitive data. This notice does not claim Google, YouTube, Twitch, or VK approval, nor does it guarantee compliance with their policies.</div>
+
+    <h2>Data that may be processed</h2>
+    <p>When chats are connected, the app may receive visible messages and related information such as platform, channel, or stream identifiers; author IDs and names; message text; and timestamps. Selected features may also process the result of a requested action. The exact data depends on the platform, its API, granted permissions, and enabled modules.</p>
+    <p>When you sign in, the selected platform processes authentication data and requests needed by the integration. Project code includes YouTube/Google, Twitch, and VK Video Live; some optional features may contact other services. The complete network-transfer inventory for this build has not been confirmed, so this list should not be treated as exhaustive.</p>
+
+    <h2>Local chat archive</h2>
+    <p>The reviewed 1.9.132 source snapshot contains an archive module whose code writes public messages actually received by the app, along with associated author and channel fields, to local files. The presence of this module in source code does not by itself confirm that it is enabled in every packaged-app scenario; this path still needs verification in the real Windows build.</p>
+    <p>The module code includes cleanup of YouTube records older than 28 days at startup and periodically while the app is running; the successful in-app YouTube sign-out handler also calls YouTube-archive cleanup. This logic is specific to YouTube and does not mean Twitch or VK history is cleared. Automatic cleanup does not run while the app is closed and may fail if the file system reports an error. The isolated archive-code test passed, but behavior in the packaged build has not been independently confirmed.</p>
+
+    <h2>Storage, disconnection, and deletion</h2>
+    <p>App settings and local data are stored on the user's computer. Revoking account access and deleting local files are separate actions: revoking Google permission does not by itself erase data already stored on the computer. Do not rely on signing out as a way to clear every platform's history.</p>
+    <p>To review or revoke Google permissions, visit the <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google account connections page</a>. If you need to remove local history and are unsure how for your installation, contact the developer first. Do not send passwords, OAuth tokens, or viewers' chat content to support.</p>
+
+    <h2>Third-party platform terms</h2>
+    <p>If you use Google or YouTube, review the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">YouTube Terms</a>, and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>. These links are for reference; they do not mean that the app has been reviewed or approved by these services.</p>
+
+    <h2>Questions</h2>
+    <p>For privacy or local-data questions, contact <a href="mailto:marikochatofficial@gmail.com">marikochatofficial@gmail.com</a>.</p>
+    <p class="privacy-footer"><a href="en.html">Homepage</a> · <a href="index.html" lang="ru">Русская версия</a></p>
+  </main>
+</body>
+</html>

@@ -1,1 +1,214 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="MarikoChat brings supported streaming chats into one Windows application."><title>MarikoChat — streaming chats in one place</title><style>body{margin:0;color:#f5f0ff;font:16px/1.7 system-ui,sans-serif;background:linear-gradient(100deg,rgba(7,7,17,.96),rgba(11,9,28,.82)),url('background.jpg') center/cover fixed}main{max-width:850px;margin:auto;padding:45px 25px 75px}img{width:82px;border-radius:22px}a{color:#d8b8ff}h1{font-size:clamp(42px,7vw,68px);line-height:1.1}h2{margin-top:40px}.card{border:1px solid #ffffff22;background:#18152bcf;border-radius:18px;padding:28px}.button{display:inline-block;color:white;text-decoration:none;padding:13px 20px;background:#805cda;border-radius:12px;font-weight:bold}.note{color:#cec3dc}footer{margin-top:40px;font-size:14px}</style></head><body><main><img src="logo.png" alt="MarikoChat logo"><p><a href="index.html">🇷🇺 RU</a> / <span>🇬🇧 EN</span></p><h1>MarikoChat</h1><div class="card"><h2>Streaming chats in one place</h2><p>MarikoChat is a Windows application that brings supported live chats together. Connect YouTube, Twitch and VK Video Live accounts using each platform’s authorization page. YouTube access supports live-chat messages and user-requested moderation where available.</p><p class="note">This is an early test version. Some functions may be unstable and availability depends on platform permissions. Seven-day test keys are still being prepared and will be issued separately.</p><p><a class="button" href="https://drive.google.com/file/d/16uVMRY9e0ytkIr4gn-rH-oFyVapCOPCl/view?usp=sharing">Download for Windows · 1.9.133</a></p><p>The installer is hosted on Google Drive. This test build also checks the signed update channel. Google may show a security warning for a large executable; choose “Download anyway” to continue. In-app updates are verified and installed only after your confirmation. Install it, enter an access key if required, and connect your account in settings.</p></div><footer><a href="privacy-en.html">Privacy policy</a> · Contact: <strong>marikochatofficial@gmail.com</strong></footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="MarikoChat 1.9.132 is the current working Windows build for YouTube, Twitch, and VK Video Live chats in one workspace.">
+  <meta name="theme-color" content="#0b0912">
+  <title>MarikoChat 1.9.132 — livestream chats in one window</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <!-- The video is the only background layer; no static image is placed beneath it. -->
+  <video class="scene-video" autoplay muted loop playsinline aria-hidden="true">
+    <source src="sakura-background.mp4" type="video/mp4">
+  </video>
+  <div class="scene-shade" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top"><img src="logo.png" alt=""><span>MarikoChat</span></a>
+      <div class="navlinks">
+        <a href="#platforms">Platforms</a>
+        <a href="#start">Getting started</a>
+        <a href="#download">Download</a>
+        <span class="lang-switch"><a href="index.html" lang="ru">RU</a><span aria-hidden="true">/</span><a href="en.html" aria-current="page" lang="en">EN</a></span>
+        <a class="btn btn-primary btn-small" href="#download">Download 1.9.132</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow"><i class="status-dot" aria-hidden="true"></i> Windows · current build 1.9.132</span>
+        <h1 id="hero-title">Livestream chats.<br><span class="gradient">One window.</span></h1>
+        <p class="lead">MarikoChat 1.9.132 is the current working Windows build. It brings YouTube, Twitch, and VK Video Live chats into one workspace; available actions depend on the channel, account permissions, and each platform's limits.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#platforms">Explore platforms</a>
+          <a class="btn btn-secondary" href="#start">Getting started</a>
+        </div>
+        <p class="microcopy">The interactive preview below is an interface mockup, not a screenshot of a running app. Its sample messages are fictional.</p>
+        <div class="trust-row" aria-label="Important notes">
+          <span class="trust-pill"><b>3</b> platforms listed in project materials</span>
+          <span class="trust-pill">New platforms only after review</span>
+          <span class="trust-pill">You decide when a stream has ended</span>
+        </div>
+      </div>
+
+      <div class="preview-wrap">
+        <div class="preview-glow" aria-hidden="true"></div>
+        <div class="demo-window" aria-label="Interactive MarikoChat chat mockup">
+          <div class="demo-titlebar">
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="demo-title">MarikoChat · interface mockup</span>
+            <span class="demo-live"><i aria-hidden="true"></i> sample</span>
+          </div>
+          <div class="demo-body">
+            <div class="demo-sidebar" role="group" aria-label="Choose a sample chat">
+              <p class="demo-section-label">Feed</p>
+              <button class="demo-tab demo-all" type="button" data-demo-platform="all" aria-pressed="true"><span class="plat-mark">ALL</span><span>All chats</span><span class="demo-count">3</span></button>
+              <p class="demo-section-label">Channels</p>
+              <button class="demo-tab" type="button" data-demo-platform="youtube" aria-pressed="false"><span class="plat-mark mark-yt">YT</span><span>YouTube</span></button>
+              <button class="demo-tab" type="button" data-demo-platform="twitch" aria-pressed="false"><span class="plat-mark mark-tw">T</span><span>Twitch</span></button>
+              <button class="demo-tab" type="button" data-demo-platform="vk" aria-pressed="false"><span class="plat-mark mark-vk">VK</span><span>VK Live</span></button>
+            </div>
+            <div class="demo-chat">
+              <div class="demo-chatbar">
+                <span class="demo-channel-mark demo-all" id="demoChannelMark">ALL</span>
+                <span class="demo-channel-title"><b id="demoChannelTitle">All chats</b><small id="demoChannelSubtitle">3 platforms · sample feed</small></span>
+                <span class="demo-filter">sample messages</span>
+              </div>
+              <div class="demo-messages" id="demoMessages" role="tabpanel" aria-label="Sample messages" tabindex="0" aria-live="polite" aria-relevant="additions text"></div>
+              <div class="demo-composer" aria-hidden="true"><span>Write a message…</span><span class="send-mini">➤</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="demo-caption">Hover over or select a platform to switch the mockup.</p>
+        <p class="demo-notice">This demo does not connect to accounts or send messages.</p>
+      </div>
+    </section>
+
+    <section class="section" id="platforms">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="kicker">Platforms</span>
+          <h2>Three chats in current build 1.9.132</h2>
+          <p>The current build lists YouTube, Twitch, and VK Video Live. Integrations are being tested; available actions depend on chat availability, the account, and each platform's permissions.</p>
+        </div>
+        <div class="platform-grid">
+          <article class="platform-card">
+            <div class="platform-head"><span class="platform-icon youtube">YT</span><h3>YouTube</h3><span class="platform-state">under test</span></div>
+            <p>Livestream chat. Availability depends on whether chat is enabled, the stream type, and the connected account's permissions.</p>
+            <details><summary>Actions and permissions</summary><p>Signing in with Google does not mean every action is supported. Test on your own stream; MarikoChat does not claim Google or YouTube approval.</p></details>
+          </article>
+          <article class="platform-card">
+            <div class="platform-head"><span class="platform-icon twitch">T</span><h3>Twitch</h3><span class="platform-state">under test</span></div>
+            <p>Channel chat. Sending and moderation actions depend on the granted permissions and your role on the channel.</p>
+            <details><summary>Permissions and actions</summary><p>The presence of a control does not guarantee that an operation is available to a particular account. Check the result in Twitch and against its response.</p></details>
+          </article>
+          <article class="platform-card">
+            <div class="platform-head"><span class="platform-icon vk">VK</span><h3>VK Video Live</h3><span class="platform-state">under test</span></div>
+            <p>VK Video Live channel chat. Available operations are limited by the platform's authorization and API.</p>
+            <details><summary>Limitations</summary><p>Not every action is available through the integration. If the platform has not confirmed an operation, do not treat it as completed; check VK's website if needed.</p></details>
+          </article>
+        </div>
+        <div class="platform-disclaimer"><b>Important:</b> 1.9.132 is the current working build; integrations are still being tested. The list is not a guarantee of error-free operation or platform approval; verify each connection and action on the platform itself.</div>
+
+        <div class="mini-demo-section">
+          <div class="mini-demo-copy">
+            <span class="kicker">Try the mockup</span>
+            <h3>One feed or one channel</h3>
+            <p>Select a filter to see how messages from different platforms might appear. These are fictional examples, not real users or livestream messages.</p>
+            <div class="demo-selector" role="group" aria-label="Show sample messages">
+              <button type="button" data-demo-platform="all" aria-pressed="true">All chats</button>
+              <button type="button" data-demo-platform="youtube" aria-pressed="false">YouTube</button>
+              <button type="button" data-demo-platform="twitch" aria-pressed="false">Twitch</button>
+              <button type="button" data-demo-platform="vk" aria-pressed="false">VK Live</button>
+            </div>
+          </div>
+          <div class="mini-feed" id="demoMessagesMirror" aria-label="Sample message feed"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="kicker">The idea</span>
+          <h2>Several chats at a glance</h2>
+          <p>The cards below describe the interface concept. The actual feature set and behavior on each platform depend on the installed build and real permissions.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card"><span class="feature-symbol">≋</span><h3>Combined feed</h3><p>The mockup places messages from different platforms together and labels each source.</p><span class="more">Interface illustration</span></article>
+          <article class="feature-card"><span class="feature-symbol">▤</span><h3>Channel filter</h3><p>Choose one platform or channel to focus on its messages.</p><span class="more">Check your app build</span></article>
+          <article class="feature-card"><span class="feature-symbol">➤</span><h3>Choose before replying</h3><p>Before sending, check the selected platform and channel. The mockup does not send messages.</p><span class="more">The user stays in control</span></article>
+          <article class="feature-card"><span class="feature-symbol">◈</span><h3>Future platforms</h3><p>New integrations are considered only after API, security, and service-policy reviews.</p><span class="more">No confirmed names or dates yet</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="start">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="kicker">First steps</span>
+          <h2>Getting started</h2>
+          <p>Connect only channels you own, and check where every action is directed.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-number">01</span><h3>Download 1.9.132</h3><p>Use the download button and check that the filename is MarikoChat.exe. The SHA-256 checksum is listed below.</p></article>
+          <article class="step-card"><span class="step-number">02</span><h3>Install the app</h3><p>Run the installer and follow its prompts. Do not choose a data reset unless you understand what it removes.</p></article>
+          <article class="step-card"><span class="step-number">03</span><h3>Connect your channel</h3><p>Choose a platform in the app and complete its provided sign-in flow. Grant only the permissions you need.</p></article>
+          <article class="step-card"><span class="step-number">04</span><h3>Check the destination</h3><p>Open the combined feed or an individual channel. Before sending a message, re-check the selected platform.</p></article>
+        </div>
+        <div class="access-box"><div><b>Trial access — 72 hours of online use</b><p>The limit counts total app runtime while connected to the internet, not three calendar days. After it is used, the workspace is locked until access is activated; your data remains saved. A normal reset or reinstall does not restart the trial.</p></div><span class="access-badge">72 h · 3 days</span></div>
+        <div class="access-box"><div><b>Stream control is manual</b><p>Do not rely on automatic stream-end detection. Check the stream status on the platform itself and make the decision yourself.</p></div><span class="access-badge">Your decision comes first</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap">
+      <div class="wrap">
+        <div class="section-heading"><span class="kicker">What comes next</span><h2>Expand only after review</h2><p>New chat integrations are not announced in advance: technical feasibility, service terms, and real-world behavior must be checked first.</p></div>
+        <div class="platform-grid">
+          <article class="status-card"><span class="status-type">Now · current build</span><h3>YouTube, Twitch, VK Video Live</h3><p>These three chats are listed for build 1.9.132. Check specific scenarios on your own test stream; permissions and available actions differ by platform.</p></article>
+          <article class="status-card"><span class="status-type">Next · research</span><h3>Other platforms</h3><p>Adding other chats depends on reviewing official access, security, and platform policies. No additional names or dates are confirmed yet.</p></article>
+          <article class="status-card"><span class="status-type">No promises</span><h3>No automatic stream-end actions</h3><p>This site does not promise automatic detection that a livestream has ended. The user decides when to end the stream and what to do next.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="wrap">
+        <div class="section-heading"><span class="kicker">Download</span><h2>MarikoChat 1.9.132 for Windows</h2><p>The current working build. The file at this Google Drive link has been verified as version 1.9.132; check the filename and SHA-256 before running it.</p></div>
+        <div class="download-panel">
+          <article class="download-card">
+            <span class="kicker">Installer · Windows</span>
+            <h3>MarikoChat.exe · 1.9.132</h3>
+            <p>The Google Drive file's size and SHA-256 match the verified 1.9.132 installer.</p>
+            <a class="btn btn-primary" href="https://drive.google.com/file/d/1Fqj8EDd-3F0Oq0fC8-37keuf0WZgibkA/view?usp=sharing" target="_blank" rel="noopener noreferrer">↓ Download 1.9.132</a>
+            <small class="file-meta">264.6 MB (264,584,192 bytes) · SHA-256 3795bee223b7dcab9731565ef64344370a8d1b67d56e0898003b0cd317aa2f5e</small>
+          </article>
+          <article class="download-card">
+            <span class="kicker">Trial access</span>
+            <h3>72 hours of online runtime</h3>
+            <p>When the trial limit is used, the app asks you to activate access; your data stays saved. Contact the developer to ask whether additional access is available.</p>
+            <a class="btn btn-secondary" href="mailto:marikochatofficial@gmail.com?subject=MarikoChat%201.9.132%20access%20question">Ask about access</a>
+            <small class="file-meta">A normal reset or reinstall does not renew the trial. This page does not specify the terms or duration of any additional access.</small>
+          </article>
+        </div>
+        <p class="download-notice">Google Drive may show a warning that it could not scan this large EXE. Verify the version and SHA-256 shown here before running it.</p>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="section-heading"><span class="kicker">Contact</span><h2>Found an issue or want to help?</h2><p>Include your Windows version, reproduction steps, and the error message. Do not send passwords, OAuth tokens, or viewers' personal information.</p></div>
+        <div class="contact-card"><a href="mailto:marikochatofficial@gmail.com">marikochatofficial@gmail.com</a><span class="microcopy">Test project · feature availability may vary</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© MarikoChat · current build 1.9.132</span>
+      <nav class="footer-links" aria-label="Footer links">
+        <a href="privacy-en.html">Privacy</a>
+        <a href="https://github.com/MarikoChatOfficial/marikochat-site" target="_blank" rel="noopener noreferrer">Website repository</a>
+        <a href="#top">Back to top ↑</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="demo.js" defer></script>
+</body>
+</html>

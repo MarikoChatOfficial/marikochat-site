@@ -1,3 +1,214 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="MarikoChat — чаты трансляций в одном окне. Тестовая версия для Windows."><title>MarikoChat — чаты стримера в одном окне</title><style>
-:root{color-scheme:dark;--text:#f5f0ff;--muted:#bdb6d0;--line:#ffffff1b;--pink:#f2a9df}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif;background:#090914 url('background.jpg') center top / cover fixed}body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(7,7,17,.96) 8%,rgba(11,9,28,.90) 48%,rgba(11,9,28,.71)),linear-gradient(0deg,#090914 0%,transparent 75%)}a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}header{border-bottom:1px solid var(--line);background:#0a0915b8}nav{min-height:78px;display:flex;align-items:center;gap:28px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:20px;font-weight:750;letter-spacing:.01em}.brand img{width:42px;height:42px;border-radius:13px}.navlinks{display:flex;gap:24px;margin-left:auto;align-items:center}.navlinks a{color:#d3cce0;text-decoration:none;font-size:14px}.navlinks a:hover{color:white}.nav-button{border:1px solid #b99aff70;padding:9px 16px;border-radius:11px}.hero{padding:110px 0 86px;display:grid;grid-template-columns:1.22fr .78fr;gap:42px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:#eec9f6;background:#d8a0ff12;border:1px solid #d6a5ef3c;border-radius:50px;padding:6px 14px;font-size:13px;letter-spacing:.04em}.dot{width:7px;height:7px;border-radius:50%;background:#edb6ec;box-shadow:0 0 12px #e99bff}h1{font-size:clamp(44px,6vw,76px);line-height:1.08;letter-spacing:-.045em;margin:23px 0}.gradient{background:linear-gradient(110deg,#fff 15%,#e7c4ff 63%,#f7b7db);background-clip:text;color:transparent}.lead{max-width:600px;color:#c6bfd5;font-size:18px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 12px}.button{display:inline-flex;justify-content:center;align-items:center;gap:10px;padding:14px 21px;border-radius:12px;font-weight:700;text-decoration:none;transition:transform .15s,filter .15s}.button:hover{transform:translateY(-2px);filter:brightness(1.1)}.primary{color:#fff;background:linear-gradient(110deg,#7555d9,#a061cb);box-shadow:0 12px 35px #7455db40}.secondary{background:#ffffff0a;border:1px solid #ffffff2c}.small{color:#aca4bf;font-size:13px}.hero-art{position:relative;display:grid;place-items:center;min-height:340px}.glow{position:absolute;width:75%;aspect-ratio:1;background:#9074ff45;filter:blur(85px);border-radius:100%}.hero-art img{position:relative;width:min(300px,80%);border-radius:27%;box-shadow:0 25px 100px #0009,0 0 0 1px #d9b7ff35}.section{padding:65px 0;border-top:1px solid var(--line)}.section h2{font-size:clamp(28px,3.8vw,40px);line-height:1.2;margin:8px 0 15px;letter-spacing:-.03em}.section-head{max-width:720px;margin-bottom:30px}.section-head p,.card p,.step p{color:var(--muted)}.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.17em;color:#e0b6f5;font-weight:700}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card,.step,.download{border:1px solid var(--line);background:linear-gradient(145deg,#1d1935d9,#121222df);border-radius:18px;padding:25px;box-shadow:0 12px 32px #0002}.card h3,.step h3{font-size:18px;margin:12px 0 5px}.card p,.step p{font-size:14px;margin:0}.icon,.num{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#b58afa1c;color:#e9c7fc;font-weight:700}.note{padding:18px 20px;border:1px solid #eabcef40;background:#c986e30c;border-radius:14px;color:#ded1e5;font-size:14px;margin-top:20px}.download{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:36px;background:linear-gradient(120deg,#291b47ec,#17152bec)}.download h2{margin:0 0 9px}.download p{margin:0;color:var(--muted)}footer{padding:30px 0 38px;border-top:1px solid var(--line);color:#aaa1b9;font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot a{color:#cbb0e6}a:focus-visible{outline:3px solid #e8baff;outline-offset:4px}@media(max-width:720px){.wrap{width:min(100% - 30px,1120px)}nav{gap:12px}.navlinks{gap:14px}.navlinks a.hide{display:none}.hero{padding:65px 0 55px;grid-template-columns:1fr;gap:14px}.hero-art{min-height:200px}.hero-art img{width:170px}.grid{grid-template-columns:1fr}.section{padding:48px 0}.download{display:block;padding:25px}.download .button{margin-top:22px;width:100%}}
- .background-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.35;pointer-events:none}body:before{z-index:1;pointer-events:none}header,main,footer{position:relative;z-index:2}.languages{display:flex;align-items:center;gap:7px;white-space:nowrap}.languages a{display:inline-flex;align-items:center;gap:5px;font-size:12px}.languages svg{width:22px;height:15px;border-radius:2px;box-shadow:0 0 0 1px #fff3}.languages .sep{color:#9d91ae}.languages [aria-current=page]{color:#fff;font-weight:700}details.card{transition:border-color .2s,transform .2s}details.card:hover{border-color:#d2a6fa78;transform:translateY(-2px)}details.card summary{cursor:pointer;list-style:none}details.card summary::-webkit-details-marker{display:none}.expand-hint{display:block;color:#e7bafa;font-size:13px;margin-top:16px}.details-content{border-top:1px solid #ffffff24;margin-top:16px;padding-top:15px;color:#d8d0e2;font-size:14px}.details-content ul{margin:8px 0;padding-left:19px}.contact-box{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.copy-button{color:#efe6ff;background:#ffffff0d;border:1px solid #ffffff38;border-radius:9px;padding:8px 12px;font:inherit;cursor:pointer}.copy-status{font-size:13px;color:#d7c8e4}@media(prefers-reduced-motion:reduce){.background-video{display:none}html{scroll-behavior:auto}} </style></head><body><video class="background-video" autoplay muted loop playsinline aria-hidden="true" poster="background.jpg"><source src="sakura-background.mp4" type="video/mp4"></video><header><nav class="wrap"><a class="brand" href="#top"><img src="logo.png" alt="">MarikoChat</a><div class="navlinks"><a class="hide" href="#features">Возможности</a><a class="hide" href="#start">Как начать</a><span class="languages" aria-label="Выбор языка"><a href="index.html" aria-current="page" lang="ru"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><path fill="#2455a4" d="M0 7h30v7H0z"/><path fill="#d52b1e" d="M0 14h30v6H0z"/></svg> RU</a><span class="sep">/</span><a href="en.html" lang="en"><svg viewBox="0 0 30 20" aria-hidden="true"><path fill="#12357d" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="5" d="M0 0l30 20M30 0L0 20"/><path stroke="#c8102e" stroke-width="2" d="M0 0l30 20M30 0L0 20"/><path stroke="#fff" stroke-width="7" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="4" d="M15 0v20M0 10h30"/></svg> EN</a></span><a class="nav-button" href="#download">Скачать</a></div></nav></header><main id="top"><section class="hero wrap"><div><span class="eyebrow"><span class="dot"></span> РАННЕЕ ТЕСТИРОВАНИЕ · WINDOWS</span><h1>Весь чат.<br><span class="gradient">В одном окне.</span></h1><p class="lead">MarikoChat помогает следить за сообщениями трансляции и общаться со зрителями, не переключаясь между площадками.</p><div class="actions"><a class="button primary" href="https://drive.google.com/file/d/16uVMRY9e0ytkIr4gn-rH-oFyVapCOPCl/view?usp=sharing">↓ Скачать для Windows</a><a class="button secondary" href="#start">Как начать</a></div><div class="small">Версия 1.9.133 · установщик размещён на Google Диске</div></div><div class="hero-art"><div class="glow"></div><img src="logo.png" alt="Логотип MarikoChat с цветами сакуры"></div></section><section id="features" class="section"><div class="wrap"><div class="section-head"><span class="kicker">Для стримеров</span><h2>Всё важное ближе</h2><p>Собирайте общение в одном месте и настраивайте рабочее пространство под себя.</p></div><div class="grid"><details class="card"><summary><span class="icon">✦</span><h3>Чаты вместе</h3><p>Следите за сообщениями с разных площадок в одном окне.</p><span class="expand-hint">Подробнее ↓</span></summary><div class="details-content"><strong>Сейчас доступны:</strong><ul><li>YouTube — чат прямой трансляции</li><li>Twitch — чат канала</li><li>VK Video Live — чат канала</li></ul>Войдите в свою учётную запись в настройках приложения. При тестировании возможны задержки или ошибки подключения.</div></details><details class="card"><summary><span class="icon">◈</span><h3>Управление чатом</h3><p>Общайтесь со зрителями и управляйте сообщениями.</p><span class="expand-hint">Подробнее ↓</span></summary><div class="details-content"><ul><li>Отправка сообщений в подтверждённый собственный чат.</li><li>Действия модерации и роли — если площадка и ваши права это позволяют.</li><li>Удаление в VK Video Live выполняется на сайте площадки.</li></ul>Доступность действий зависит от платформы и ещё проверяется.</div></details><details class="card"><summary><span class="icon">◇</span><h3>Для вашего стрима</h3><p>Оформление, виджеты и интерактивы в одном приложении.</p><span class="expand-hint">Подробнее ↓</span></summary><div class="details-content"><ul><li>Темы и настройки внешнего вида.</li><li>Источники для OBS.</li><li>Счётчики, таймеры и интерактивы для зрителей.</li></ul>Возможности находятся в тестировании; работа в OBS и на площадках проверяется отдельно.</div></details></div><div class="note">MarikoChat находится на раннем тестировании: отдельные функции и подключения могут работать нестабильно. Доступные действия зависят от платформы и прав аккаунта.</div></div></section><section id="start" class="section"><div class="wrap"><div class="section-head"><span class="kicker">Первые шаги</span><h2>Начать просто</h2><p>Приложение для Windows. Ключ доступа, если он требуется, выдаётся отдельно.</p></div><div class="grid"><article class="step"><span class="num">01</span><h3>Скачайте</h3><p>Перейдите по кнопке скачивания и сохраните установщик на компьютер.</p></article><article class="step"><span class="num">02</span><h3>Установите</h3><p>Запустите установщик и следуйте подсказкам. Настройки и учётные записи остаются на вашем компьютере.</p></article><article class="step"><span class="num">03</span><h3>Подключите чат</h3><p>При необходимости введите полученный ключ, затем подключите аккаунт в настройках через браузер.</p></article></div><div class="note">Семидневные тестовые ключи ещё готовятся. Если хотите поучаствовать в тестировании, напишите нам — ключи не продаются через этот сайт.</div></div></section><section id="contact" class="section"><div class="wrap"><div class="section-head"><span class="kicker">Мы на связи</span><h2>Вопрос или отзыв?</h2><p>Напишите нам на почту. Скопируйте адрес и вставьте его в привычную почтовую службу.</p></div><div class="card contact-box"><strong id="contact-email">marikochatofficial@gmail.com</strong><button class="copy-button" type="button" id="copy-email">Скопировать адрес</button><span id="copy-status" class="copy-status" role="status"></span></div></div></section><section id="download" class="section"><div class="wrap"><div class="download"><div><span class="kicker">MarikoChat 1.9.133</span><h2>Готовы попробовать?</h2><p>Скачайте тестовую версию 1.9.133 для Windows — в ней проверяется механизм обновлений.<br>Google может показать предупреждение для крупного EXE-файла; для скачивания нажмите «Скачать». Установка обновления из приложения требует вашего подтверждения.</p></div><a class="button primary" href="https://drive.google.com/file/d/16uVMRY9e0ytkIr4gn-rH-oFyVapCOPCl/view?usp=sharing">↓ Скачать установщик</a></div></div></section></main><footer><div class="wrap foot"><div>© MarikoChat · Создано для общения на стриме</div><div><a href="privacy.html">Конфиденциальность</a> &nbsp;·&nbsp; <a href="#contact">Связаться с нами</a></div></div></footer><script>document.getElementById('copy-email').addEventListener('click',async()=>{const status=document.getElementById('copy-status');try{await navigator.clipboard.writeText('marikochatofficial@gmail.com');status.textContent='Адрес скопирован';}catch(e){status.textContent='Не удалось скопировать — выделите адрес выше вручную.'}});</script></body></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="MarikoChat 1.9.132 — текущая рабочая сборка для Windows: чаты YouTube, Twitch и VK Video Live в одной рабочей области.">
+  <meta name="theme-color" content="#0b0912">
+  <title>MarikoChat 1.9.132 — чаты эфиров в одном окне</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <!-- Единственный фоновый слой — видео; статичная картинка под ним намеренно не используется. -->
+  <video class="scene-video" autoplay muted loop playsinline aria-hidden="true">
+    <source src="sakura-background.mp4" type="video/mp4">
+  </video>
+  <div class="scene-shade" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Главная навигация">
+      <a class="brand" href="#top"><img src="logo.png" alt=""><span>MarikoChat</span></a>
+      <div class="navlinks">
+        <a href="#platforms">Площадки</a>
+        <a href="#start">Как начать</a>
+        <a href="#download">Загрузка</a>
+        <span class="lang-switch"><a href="index.html" aria-current="page" lang="ru">RU</a><span aria-hidden="true">/</span><a href="en.html" lang="en">EN</a></span>
+        <a class="btn btn-primary btn-small" href="#download">Скачать 1.9.132</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow"><i class="status-dot" aria-hidden="true"></i> Windows · текущая сборка 1.9.132</span>
+        <h1 id="hero-title">Чаты эфиров.<br><span class="gradient">В одном окне.</span></h1>
+        <p class="lead">MarikoChat 1.9.132 — текущая рабочая сборка для Windows. Приложение объединяет чаты YouTube, Twitch и VK Video Live в одной рабочей области; доступность отдельных действий зависит от канала, разрешений аккаунта и ограничений площадки.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#platforms">Посмотреть площадки</a>
+          <a class="btn btn-secondary" href="#start">Как начать</a>
+        </div>
+        <p class="microcopy">Ниже — интерактивный макет интерфейса, а не снимок работающего приложения. Примеры сообщений вымышленные.</p>
+        <div class="trust-row" aria-label="Важные примечания">
+          <span class="trust-pill"><b>3</b> площадки указаны в материалах</span>
+          <span class="trust-pill">Новые площадки — после проверки</span>
+          <span class="trust-pill">Решение об окончании эфира — за вами</span>
+        </div>
+      </div>
+
+      <div class="preview-wrap">
+        <div class="preview-glow" aria-hidden="true"></div>
+        <div class="demo-window" aria-label="Интерактивный макет чата MarikoChat">
+          <div class="demo-titlebar">
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="demo-title">MarikoChat · макет интерфейса</span>
+            <span class="demo-live"><i aria-hidden="true"></i> пример</span>
+          </div>
+          <div class="demo-body">
+            <div class="demo-sidebar" role="group" aria-label="Выберите пример чата">
+              <p class="demo-section-label">Лента</p>
+              <button class="demo-tab demo-all" type="button" data-demo-platform="all" aria-pressed="true"><span class="plat-mark">ALL</span><span>Все чаты</span><span class="demo-count">3</span></button>
+              <p class="demo-section-label">Каналы</p>
+              <button class="demo-tab" type="button" data-demo-platform="youtube" aria-pressed="false"><span class="plat-mark mark-yt">YT</span><span>YouTube</span></button>
+              <button class="demo-tab" type="button" data-demo-platform="twitch" aria-pressed="false"><span class="plat-mark mark-tw">T</span><span>Twitch</span></button>
+              <button class="demo-tab" type="button" data-demo-platform="vk" aria-pressed="false"><span class="plat-mark mark-vk">VK</span><span>VK Live</span></button>
+            </div>
+            <div class="demo-chat">
+              <div class="demo-chatbar">
+                <span class="demo-channel-mark demo-all" id="demoChannelMark">ALL</span>
+                <span class="demo-channel-title"><b id="demoChannelTitle">Все чаты</b><small id="demoChannelSubtitle">3 площадки · пример ленты</small></span>
+                <span class="demo-filter">пример сообщений</span>
+              </div>
+              <div class="demo-messages" id="demoMessages" role="tabpanel" aria-label="Пример сообщений" tabindex="0" aria-live="polite" aria-relevant="additions text"></div>
+              <div class="demo-composer" aria-hidden="true"><span>Написать в чат…</span><span class="send-mini">➤</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="demo-caption">Наведите или нажмите на площадку, чтобы переключить макет.</p>
+        <p class="demo-notice">Демо не подключается к аккаунтам и ничего не отправляет.</p>
+      </div>
+    </section>
+
+    <section class="section" id="platforms">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="kicker">Площадки</span>
+          <h2>Три чата в текущей сборке 1.9.132</h2>
+          <p>Текущая сборка перечисляет YouTube, Twitch и VK Video Live. Интеграции тестируются; набор действий зависит от доступного чата, аккаунта и разрешений каждой площадки.</p>
+        </div>
+        <div class="platform-grid">
+          <article class="platform-card">
+            <div class="platform-head"><span class="platform-icon youtube">YT</span><h3>YouTube</h3><span class="platform-state">тестируется</span></div>
+            <p>Чат прямой трансляции. Доступность зависит от включённого чата, типа трансляции и прав подключённого аккаунта.</p>
+            <details><summary>О действиях и разрешениях</summary><p>Вход через аккаунт Google не означает, что поддерживается каждое действие. Проверяйте результат на своей тестовой трансляции; MarikoChat не заявляет об одобрении Google или YouTube.</p></details>
+          </article>
+          <article class="platform-card">
+            <div class="platform-head"><span class="platform-icon twitch">T</span><h3>Twitch</h3><span class="platform-state">тестируется</span></div>
+            <p>Чат канала. Доступность отправки и действий модерации зависит от выданных разрешений и прав на канале.</p>
+            <details><summary>Права и операции</summary><p>Наличие элемента управления не гарантирует, что операция разрешена для конкретного аккаунта. Сверяйте результат с интерфейсом и ответом Twitch.</p></details>
+          </article>
+          <article class="platform-card">
+            <div class="platform-head"><span class="platform-icon vk">VK</span><h3>VK Video Live</h3><span class="platform-state">тестируется</span></div>
+            <p>Чат канала VK Video Live. Доступные операции ограничены возможностями авторизации и API площадки.</p>
+            <details><summary>Ограничения</summary><p>Не все действия доступны через интеграцию. Если площадка не подтвердила операцию, не считайте её выполненной; при необходимости проверьте её на сайте VK.</p></details>
+          </article>
+        </div>
+        <div class="platform-disclaimer"><b>Важно:</b> 1.9.132 — текущая рабочая сборка; интеграции всё ещё тестируются. Их перечень не гарантирует безошибочную работу или одобрение платформы; проверяйте каждое подключение и действие на самой площадке.</div>
+
+        <div class="mini-demo-section">
+          <div class="mini-demo-copy">
+            <span class="kicker">Попробуйте макет</span>
+            <h3>Общая лента или отдельный канал</h3>
+            <p>Выберите фильтр — пример ниже покажет, как могут выглядеть сообщения с разных площадок. Это вымышленные данные, а не реальные пользователи или чат эфира.</p>
+            <div class="demo-selector" role="group" aria-label="Показать пример сообщений">
+              <button type="button" data-demo-platform="all" aria-pressed="true">Все чаты</button>
+              <button type="button" data-demo-platform="youtube" aria-pressed="false">YouTube</button>
+              <button type="button" data-demo-platform="twitch" aria-pressed="false">Twitch</button>
+              <button type="button" data-demo-platform="vk" aria-pressed="false">VK Live</button>
+            </div>
+          </div>
+          <div class="mini-feed" id="demoMessagesMirror" aria-label="Пример ленты сообщений"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="kicker">Как это задумано</span>
+          <h2>Один взгляд на несколько чатов</h2>
+          <p>Карточки ниже описывают концепцию интерфейса. Фактический набор функций и работа с каждой площадкой зависят от установленной сборки и реальных разрешений.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card"><span class="feature-symbol">≋</span><h3>Общая лента</h3><p>В макете сообщения разных площадок показаны вместе; цветная метка помогает увидеть источник.</p><span class="more">Иллюстрация интерфейса</span></article>
+          <article class="feature-card"><span class="feature-symbol">▤</span><h3>Фильтр канала</h3><p>Выберите одну площадку или канал, чтобы сосредоточиться на его сообщениях.</p><span class="more">Проверьте в своей сборке</span></article>
+          <article class="feature-card"><span class="feature-symbol">➤</span><h3>Ответ — с выбором адресата</h3><p>Перед отправкой сообщения проверьте выбранную площадку и канал. Отправка не показана в этом макете.</p><span class="more">Решение остаётся за пользователем</span></article>
+          <article class="feature-card"><span class="feature-symbol">◈</span><h3>Новые площадки</h3><p>Интеграции на будущее рассматриваются только после проверки API, безопасности и правил сервиса.</p><span class="more">Пока без подтверждённых имён и дат</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="start">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="kicker">Первые шаги</span>
+          <h2>Как начать пользоваться</h2>
+          <p>Подключайте только свои каналы и внимательно проверяйте, куда направлено каждое действие.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-number">01</span><h3>Скачайте 1.9.132</h3><p>Нажмите кнопку загрузки и проверьте, что имя файла — MarikoChat.exe. Контрольная сумма указана ниже.</p></article>
+          <article class="step-card"><span class="step-number">02</span><h3>Установите приложение</h3><p>Запустите установщик и следуйте его подсказкам. Не выбирайте сброс данных, если не понимаете, что именно он удалит.</p></article>
+          <article class="step-card"><span class="step-number">03</span><h3>Подключите свой канал</h3><p>Выберите площадку в приложении и пройдите её предусмотренный вход. Выдавайте только необходимые разрешения.</p></article>
+          <article class="step-card"><span class="step-number">04</span><h3>Проверьте адресата</h3><p>Откройте общую ленту или отдельный канал. Перед отправкой сообщения перепроверьте выбранную площадку.</p></article>
+        </div>
+        <div class="access-box"><div><b>Пробный доступ — 72 часа онлайн-работы</b><p>Считается суммарное время работы приложения при подключении к интернету, а не календарные трое суток. После исчерпания лимита рабочее пространство блокируется до активации доступа; данные сохраняются. Штатный сброс или переустановка не запускают пробный период заново.</p></div><span class="access-badge">72 ч · 3 суток</span></div>
+        <div class="access-box"><div><b>Управление эфиром — вручную</b><p>Не полагайтесь на автоматическое определение завершения трансляции. Проверяйте состояние эфира на самой площадке и принимайте решение сами.</p></div><span class="access-badge">Ваш выбор — главный</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="roadmap">
+      <div class="wrap">
+        <div class="section-heading"><span class="kicker">Дальше</span><h2>Расширять список — только после проверки</h2><p>Новые чаты не объявляются заранее: сначала нужно подтвердить техническую возможность, условия сервиса и реальную работу.</p></div>
+        <div class="platform-grid">
+          <article class="status-card"><span class="status-type">Сейчас · текущая сборка</span><h3>YouTube, Twitch, VK Video Live</h3><p>Эти три чата перечислены для сборки 1.9.132. Проверяйте конкретные сценарии на своей тестовой трансляции: права и доступность действий отличаются по площадкам.</p></article>
+          <article class="status-card"><span class="status-type">Дальше · исследование</span><h3>Другие платформы</h3><p>Подключение других чатов возможно после аудита официального доступа, безопасности и правил платформы. Подтверждённых названий и сроков пока нет.</p></article>
+          <article class="status-card"><span class="status-type">Без обещаний</span><h3>Без автодействий по эфиру</h3><p>Сайт не обещает автоматического обнаружения окончания трансляции. Решение о завершении и дальнейших действиях принимает пользователь.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="wrap">
+        <div class="section-heading"><span class="kicker">Загрузка</span><h2>MarikoChat 1.9.132 для Windows</h2><p>Текущая рабочая сборка. Содержимое файла по ссылке сверено с 1.9.132; перед запуском проверьте имя и SHA-256.</p></div>
+        <div class="download-panel">
+          <article class="download-card">
+            <span class="kicker">Установщик · Windows</span>
+            <h3>MarikoChat.exe · 1.9.132</h3>
+            <p>Файл на Google Drive. Его размер и SHA-256 совпали с проверенным установщиком версии 1.9.132.</p>
+            <a class="btn btn-primary" href="https://drive.google.com/file/d/1Fqj8EDd-3F0Oq0fC8-37keuf0WZgibkA/view?usp=sharing" target="_blank" rel="noopener noreferrer">↓ Скачать 1.9.132</a>
+            <small class="file-meta">264.6 MB (264,584,192 байта) · SHA-256 3795bee223b7dcab9731565ef64344370a8d1b67d56e0898003b0cd317aa2f5e</small>
+          </article>
+          <article class="download-card">
+            <span class="kicker">Пробный доступ</span>
+            <h3>72 часа онлайн-работы</h3>
+            <p>После исчерпания пробного лимита приложение попросит активировать доступ; данные сохраняются. Наличие и условия дополнительного доступа уточняйте у разработчика.</p>
+            <a class="btn btn-secondary" href="mailto:marikochatofficial@gmail.com?subject=MarikoChat%201.9.132%20access%20question">Спросить о доступе</a>
+            <small class="file-meta">Штатный сброс и переустановка не обновляют пробный лимит. На этой странице не указаны условия и срок возможного дополнительного доступа.</small>
+          </article>
+        </div>
+        <p class="download-notice">Google Drive может показать предупреждение для большого EXE, который не удалось просканировать. Сверьте версию и SHA-256 с этой страницей перед запуском.</p>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="section-heading"><span class="kicker">Связь</span><h2>Нашли ошибку или хотите участвовать?</h2><p>Опишите версию Windows, шаги воспроизведения и сообщение об ошибке. Не отправляйте пароли, OAuth-токены или личные данные зрителей.</p></div>
+        <div class="contact-card"><a href="mailto:marikochatofficial@gmail.com">marikochatofficial@gmail.com</a><span class="microcopy">Тестовый проект · доступность функций может различаться</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© MarikoChat · текущая сборка 1.9.132</span>
+      <nav class="footer-links" aria-label="Ссылки внизу страницы">
+        <a href="privacy.html">Конфиденциальность</a>
+        <a href="https://github.com/MarikoChatOfficial/marikochat-site" target="_blank" rel="noopener noreferrer">Репозиторий сайта</a>
+        <a href="#top">Наверх ↑</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="demo.js" defer></script>
+</body>
+</html>
