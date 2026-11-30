@@ -11,10 +11,10 @@
 </head>
 <body class="home-page">
   <div class="scene-media" aria-hidden="true">
-    <video class="scene-video is-active" data-scene-video muted playsinline preload="metadata" poster="auth-background130.jpg">
+    <video class="scene-video is-active" data-scene-video autoplay loop muted playsinline preload="auto">
       <source src="auth-animation130.mp4" type="video/mp4">
     </video>
-    <video class="scene-video" data-scene-video muted playsinline preload="metadata" poster="auth-background130.jpg">
+    <video class="scene-video" data-scene-video muted playsinline preload="metadata">
       <source src="auth-animation130.mp4" type="video/mp4">
     </video>
   </div>
@@ -197,18 +197,10 @@
 
     <section class="section section-download wrap" id="download" aria-labelledby="download-title">
       <div class="download-copy">
-        <span class="kicker">Current working build · Windows</span>
-        <h2 id="download-title">Start with MarikoChat 1.9.132</h2>
-        <p>The button opens the verified MarikoChat.exe installer. Check the filename and checksum before running it.</p>
+        <span class="kicker">For Windows · current build</span>
+        <h2 id="download-title">MarikoChat 1.9.132</h2>
         <a class="btn btn-primary btn-download" href="https://drive.google.com/file/d/1Fqj8EDd-3F0Oq0fC8-37keuf0WZgibkA/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download installer <span aria-hidden="true">↗</span></a>
-        <p class="download-warning">Google Drive may warn that it could not scan this large EXE. That warning does not replace checking the version and SHA-256.</p>
-      </div>
-      <div class="download-specs" aria-label="Installer details">
-        <div class="spec-row"><span>Version</span><b>1.9.132 · current</b></div>
-        <div class="spec-row"><span>File</span><b>MarikoChat.exe</b></div>
-        <div class="spec-row"><span>Size</span><b>264.6 MB <small>(264,584,192 bytes)</small></b></div>
-        <div class="spec-row spec-hash"><span>SHA-256</span><code id="installerHash">3795bee223b7dcab9731565ef64344370a8d1b67d56e0898003b0cd317aa2f5e</code><button class="copy-hash" type="button" data-copy-target="installerHash" data-copy-label="Copy" data-copy-done="Copied" data-copy-failed="Copy failed">Copy</button></div>
-        <div class="spec-confirm"><span aria-hidden="true">✓</span> The linked file was checked against version 1.9.132</div>
+        <p class="download-size">File size: 264.6 MB</p>
       </div>
     </section>
 

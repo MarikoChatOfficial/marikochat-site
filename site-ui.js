@@ -2,10 +2,8 @@
   'use strict';
 
   const sceneLayers = [...document.querySelectorAll('[data-scene-video]')];
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const saveData = Boolean(navigator.connection && navigator.connection.saveData);
 
-  if (sceneLayers.length && !reduceMotion && !saveData) {
+  if (sceneLayers.length) {
     const fadeMs = 1700;
     const fadeLeadSeconds = fadeMs / 1000 + 0.25;
     let activeIndex = Math.max(0, sceneLayers.findIndex(video => video.classList.contains('is-active')));
@@ -19,16 +17,17 @@
       video.addEventListener('timeupdate', checkLoopPoint);
       video.addEventListener('ended', () => startCrossfade(true));
       video.addEventListener('error', () => {
-        if (video === sceneLayers[activeIndex]) showStaticBackdrop();
+        if (video === sceneLayers[activeIndex]) stopBackgroundVideo();
       });
     });
 
-    function showStaticBackdrop() {
+    function stopBackgroundVideo() {
       sceneFailed = true;
       sceneLayers.forEach(video => {
         video.pause();
         video.classList.remove('is-active');
       });
+      // Failure leaves the solid CSS background visible; there is no poster image.
     }
 
     function checkLoopPoint() {
@@ -63,7 +62,7 @@
         }).catch(() => {
           transitioning = false;
           outgoing.loop = true;
-          outgoing.play().catch(() => showStaticBackdrop());
+          outgoing.play().catch(() => stopBackgroundVideo());
         });
       };
 
@@ -77,7 +76,7 @@
             incoming.removeEventListener('canplay', playIncoming);
             transitioning = false;
             outgoing.loop = true;
-            outgoing.play().catch(() => showStaticBackdrop());
+            outgoing.play().catch(() => stopBackgroundVideo());
           }
         }, 5000);
       }
@@ -85,18 +84,10 @@
 
     const firstLayer = sceneLayers[activeIndex];
     firstLayer.classList.add('is-active');
-    firstLayer.play().catch(() => {
-      firstLayer.classList.remove('is-active');
-      showStaticBackdrop();
-    });
+    firstLayer.play().catch(stopBackgroundVideo);
 
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden && !sceneFailed) sceneLayers[activeIndex].play().catch(() => {});
-    });
-  } else {
-    sceneLayers.forEach(video => {
-      video.pause();
-      video.classList.remove('is-active');
     });
   }
 
@@ -123,32 +114,4 @@
     railTargets.forEach(target => observer.observe(target));
   }
 
-  document.querySelectorAll('[data-copy-target]').forEach(button => {
-    button.addEventListener('click', async () => {
-      const target = document.getElementById(button.dataset.copyTarget);
-      if (!target) return;
-      const text = target.textContent.trim();
-      const original = button.dataset.copyLabel || button.textContent;
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(text);
-        } else {
-          const temp = document.createElement('textarea');
-          temp.value = text;
-          temp.setAttribute('readonly', '');
-          temp.style.position = 'fixed';
-          temp.style.opacity = '0';
-          document.body.append(temp);
-          temp.select();
-          const copied = document.execCommand('copy');
-          temp.remove();
-          if (!copied) throw new Error('copy failed');
-        }
-        button.textContent = button.dataset.copyDone || 'Copied';
-      } catch (_) {
-        button.textContent = button.dataset.copyFailed || 'Copy failed';
-      }
-      window.setTimeout(() => { button.textContent = original; }, 1600);
-    });
-  });
 })();
