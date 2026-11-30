@@ -3,232 +3,162 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="MarikoChat 1.9.132 — текущая рабочая сборка для Windows. Чаты YouTube, Twitch и VK Video Live в одном окне.">
-  <meta name="theme-color" content="#080b2a">
+  <meta name="theme-color" content="#080a25">
+  <meta name="description" content="MarikoChat 1.9.132 — чаты YouTube, Twitch и VK Video Live в одном окне.">
   <title>MarikoChat 1.9.132 — чаты эфиров в одном окне</title>
   <link rel="icon" href="logo.png">
-  <link rel="stylesheet" href="site.css">
-</head>
-<body class="home-page">
-  <div class="scene-media" aria-hidden="true">
-    <video class="scene-video is-active" data-scene-video autoplay loop muted playsinline preload="auto">
-      <source src="auth-animation130.mp4" type="video/mp4">
-    </video>
-    <video class="scene-video" data-scene-video muted playsinline preload="metadata">
-      <source src="auth-animation130.mp4" type="video/mp4">
-    </video>
-  </div>
-  <div class="scene-shade" aria-hidden="true"></div>
+  <link rel="stylesheet" href="./style.css" integrity="sha384-vfq3bjK+Cq7T/kpNr66dHGisLDYtEq4eF2GVJxbxyKx6AXjodh5FdT61V2zEpl/g"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<script type="module">
+import init, * as bindings from './marikochat-site-rust.js';
 
-  <header class="site-header">
-    <nav class="nav wrap" aria-label="Главная навигация">
-      <a class="brand" href="#top" aria-label="MarikoChat — наверх">
-        <img src="logo.png" alt="" width="40" height="40">
-        <span class="brand-word">MarikoChat</span>
-        <span class="brand-caption">ЧАТЫ ЭФИРОВ</span>
-      </a>
-      <div class="navlinks">
-        <a href="#platforms">Площадки</a>
-        <a href="#how">Как работает</a>
-        <a href="#access">Пробный доступ</a>
-        <span class="lang-switch"><a href="index.html" aria-current="page" lang="ru">RU</a><span aria-hidden="true">/</span><a href="en.html" lang="en">EN</a></span>
-        <a class="btn btn-primary btn-small" href="#download">Скачать 1.9.132 <span aria-hidden="true">↗</span></a>
-      </div>
-    </nav>
-  </header>
+const wasm = await init({ module_or_path: './marikochat-site-rust_bg.wasm' });
 
-  <aside class="quick-rail" aria-label="Быстрые переходы по странице">
-    <a class="rail-link is-current" href="#top" data-rail-target="top" aria-label="В начало" aria-current="location" title="В начало">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10.6 8.5-7 8.5 7v9.1a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M9 21.5v-7h6v7"/></svg><span class="rail-label">В начало</span>
-    </a>
-    <a class="rail-link" href="#platforms" data-rail-target="platforms" aria-label="Площадки" title="Площадки">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span class="rail-label">Площадки</span>
-    </a>
-    <a class="rail-link" href="#how" data-rail-target="how" aria-label="Как работает" title="Как работает">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.3"/><circle cx="19" cy="6" r="2.3"/><circle cx="12" cy="18" r="2.3"/><path d="M7.3 6h9.4M6.4 8l4.2 7.8m7-7.8-4.2 7.8"/></svg><span class="rail-label">Как работает</span>
-    </a>
-    <a class="rail-link" href="#access" data-rail-target="access" aria-label="Пробный доступ" title="Пробный доступ">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.7"/><path d="M12 7v5l3.4 2"/><path d="M5.3 4.8 3.8 6.3m14.9-1.5 1.5 1.5"/></svg><span class="rail-label">Пробный доступ</span>
-    </a>
-    <a class="rail-link" href="#download" data-rail-target="download" aria-label="Загрузка" title="Загрузка">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11m0 0 4.2-4.2M12 14.5l-4.2-4.2"/><path d="M4.5 16.5v3a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-3"/></svg><span class="rail-label">Загрузка</span>
-    </a>
-  </aside>
 
-  <main>
-    <section class="hero wrap" id="top" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Windows <span class="eyebrow-divider" aria-hidden="true">/</span> текущая рабочая сборка 1.9.132</div>
-        <h1 id="hero-title">Чаты эфира.<br><span class="gradient">В одном окне.</span></h1>
-        <p class="lead">MarikoChat собирает чаты YouTube, Twitch и VK Video Live в общей рабочей области. Интеграции всё ещё тестируются: доступные действия зависят от площадки, канала и разрешений аккаунта.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#download">Скачать 1.9.132 <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-glass" href="#workspace">Посмотреть интерактив <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="platform-strip" aria-label="Площадки в текущей сборке">
-          <span class="platform-chip"><img src="brand-assets/youtube-play.png" alt="" width="28" height="28"><span>YouTube</span></span>
-          <span class="platform-chip"><img src="brand-assets/twitch-glitch-white.svg" alt="" width="24" height="28"><span>Twitch</span></span>
-          <span class="platform-chip"><img src="brand-assets/vk-video-live-icon.png" alt="" width="28" height="28"><span>VK Video Live</span></span>
-        </div>
-        <p class="hero-footnote"><span class="tiny-lock" aria-hidden="true">◎</span> Примеры в окне вымышлены: макет не подключается к аккаунтам и ничего не отправляет.</p>
-      </div>
+window.wasmBindings = bindings;
 
-      <div class="hero-visual">
-        <div class="orbit-glow orbit-one" aria-hidden="true"></div>
-        <div class="orbit-glow orbit-two" aria-hidden="true"></div>
-        <section class="workspace-card" id="workspace" aria-labelledby="workspace-title">
-          <div class="window-topbar">
-            <span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="window-app"><img src="logo.png" alt="" width="22" height="22"><b id="workspace-title">MarikoChat</b></span>
-            <span class="window-mode"><i aria-hidden="true"></i> ИНТЕРАКТИВНЫЙ МАКЕТ</span>
-          </div>
-          <div class="workspace-body">
-            <aside class="source-sidebar" aria-label="Фильтр сообщений по площадке">
-              <span class="sidebar-label">ИСТОЧНИКИ</span>
-              <button class="source-filter is-selected" type="button" data-demo-platform="all" aria-label="Показать все чаты" aria-pressed="true">
-                <span class="filter-icon filter-all" aria-hidden="true"><img src="brand-assets/youtube-play.png" alt=""><img src="brand-assets/twitch-glitch-white.svg" alt=""><img src="brand-assets/vk-video-live-icon.png" alt=""></span>
-                <span class="filter-name">Все чаты</span><span class="filter-count">4</span>
-              </button>
-              <span class="sidebar-label sidebar-label-spaced">ПЛОЩАДКИ</span>
-              <button class="source-filter" type="button" data-demo-platform="youtube" aria-label="Показать сообщения YouTube" aria-pressed="false">
-                <span class="filter-icon"><img src="brand-assets/youtube-play.png" alt=""></span><span class="filter-name">YouTube</span>
-              </button>
-              <button class="source-filter" type="button" data-demo-platform="twitch" aria-label="Показать сообщения Twitch" aria-pressed="false">
-                <span class="filter-icon"><img src="brand-assets/twitch-glitch-white.svg" alt=""></span><span class="filter-name">Twitch</span>
-              </button>
-              <button class="source-filter" type="button" data-demo-platform="vk" aria-label="Показать сообщения VK Video Live" aria-pressed="false">
-                <span class="filter-icon"><img src="brand-assets/vk-video-live-icon.png" alt=""></span><span class="filter-name">VK Video Live</span>
-              </button>
-            </aside>
-            <div class="chat-panel">
-              <div class="chat-topline">
-                <span class="channel-mark" id="demoChannelMark" aria-hidden="true"></span>
-                <span class="chat-title"><b id="demoChannelTitle">Все чаты</b><small id="demoChannelSubtitle">3 площадки · примеры сообщений</small></span>
-                <span class="demo-badge"><i aria-hidden="true"></i> ДЕМО</span>
-              </div>
-              <div class="demo-messages" id="demoMessages" role="list" aria-label="Вымышленные сообщения из чатов" tabindex="0" aria-live="polite" aria-relevant="additions text"></div>
-              <div class="chat-composer" aria-hidden="true"><span class="composer-lock">◎</span><span>Демо · сообщения не отправляются</span><span class="composer-send">➤</span></div>
-            </div>
-          </div>
-          <div class="window-caption"><span><i class="caption-dot" aria-hidden="true"></i> Переключай фильтр, чтобы посмотреть ленту</span><span>НЕ ПОДКЛЮЧЕНО</span></div>
-        </section>
-        <span class="visual-tag visual-tag-top"><span class="tag-pulse"></span>Один взгляд — несколько чатов</span>
-        <span class="visual-tag visual-tag-bottom">Макет интерфейса <span aria-hidden="true">✦</span></span>
-      </div>
-    </section>
 
-    <section class="section wrap" id="platforms" aria-labelledby="platforms-title">
-      <div class="section-heading">
-        <span class="kicker">Источники сообщений</span>
-        <h2 id="platforms-title">Три площадки —<br class="desktop-break"> три разных правила</h2>
-        <p>В сборке 1.9.132 указаны YouTube, Twitch и VK Video Live. Проверьте нужные сценарии на собственном канале: набор действий, доступность чата и права аккаунта различаются.</p>
-      </div>
-      <div class="platform-grid">
-        <article class="platform-card platform-youtube">
-          <div class="platform-card-top"><span class="platform-status"><i aria-hidden="true"></i> ИНТЕГРАЦИЯ ТЕСТИРУЕТСЯ</span><span class="platform-index">01</span></div>
-          <div class="platform-brand platform-brand-youtube"><img class="platform-wordmark youtube-wordmark" src="brand-assets/youtube-wordmark-white.png" alt="YouTube"></div>
-          <p>Чат прямой трансляции. Наличие сообщений и доступные действия зависят от настроек эфира и разрешений подключённого аккаунта.</p>
-          <details><summary>Что проверить</summary><p>Проверьте вход и доступ к чату на своём тестовом эфире. Сам факт входа через Google не означает одобрение YouTube или доступность каждой операции.</p></details>
-        </article>
-        <article class="platform-card platform-twitch">
-          <div class="platform-card-top"><span class="platform-status"><i aria-hidden="true"></i> ИНТЕГРАЦИЯ ТЕСТИРУЕТСЯ</span><span class="platform-index">02</span></div>
-          <div class="platform-brand platform-brand-twitch"><img class="platform-wordmark twitch-wordmark" src="brand-assets/twitch-wordmark-flat-white.svg" alt="Twitch"></div>
-          <p>Чат канала. Отправка сообщений и модерация зависят от роли пользователя, выданных разрешений и ответа площадки.</p>
-          <details><summary>Что проверить</summary><p>Сверьте результат действия в самом Twitch. Наличие кнопки в интерфейсе не гарантирует, что операция доступна конкретному аккаунту.</p></details>
-        </article>
-        <article class="platform-card platform-vk">
-          <div class="platform-card-top"><span class="platform-status"><i aria-hidden="true"></i> ИНТЕГРАЦИЯ ТЕСТИРУЕТСЯ</span><span class="platform-index">03</span></div>
-          <div class="platform-brand platform-brand-vk"><img class="platform-service-icon" src="brand-assets/vk-video-live-icon.png" alt=""><span>VK Video Live</span></div>
-          <p>Чат VK Video Live. Доступные операции ограничены авторизацией, API и настройками конкретного канала.</p>
-          <details><summary>Что проверить</summary><p>Если площадка не подтвердила результат, не считайте действие выполненным. При необходимости проверьте его на сайте VK Video Live.</p></details>
-        </article>
-      </div>
-      <div class="notice-line"><span class="notice-mark" aria-hidden="true">i</span><p><b>Важно:</b> 1.9.132 — текущая рабочая сборка, но интеграции продолжают тестироваться. MarikoChat не заявляет об одобрении площадок и не обещает безошибочную работу каждой функции.</p></div>
-    </section>
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
 
-    <section class="section section-how wrap" id="how" aria-labelledby="how-title">
-      <div class="section-heading">
-        <span class="kicker">Как устроена идея</span>
-        <h2 id="how-title">Не ещё одна лента.<br>А понятный маршрут.</h2>
-        <p>Макет выше показывает принцип общей рабочей области. Эти три шага объясняют, на что смотреть, когда вы проверяете интеграцию.</p>
-      </div>
-      <div class="workflow-grid">
-        <article class="workflow-card">
-          <span class="workflow-number">01</span>
-          <span class="workflow-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 12h5M8 15h7"/><circle cx="17" cy="15" r="2.2"/></svg></span>
-          <h3>Подключи свой канал</h3>
-          <p>Выбери площадку и пройди её штатный вход. Выдавай только те разрешения, которые нужны для проверки.</p>
-          <span class="workflow-foot">Сначала — тестовый эфир</span>
-        </article>
-        <article class="workflow-card workflow-card-featured">
-          <span class="workflow-number">02</span>
-          <span class="workflow-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="12" r="2.5"/><circle cx="15" cy="18" r="2.5"/></svg></span>
-          <h3>Выбери источник</h3>
-          <p>В макете фильтр слева переключает общий поток на отдельную площадку. Метка рядом с сообщением показывает его источник.</p>
-          <span class="workflow-foot">Фильтр работает здесь, в демо</span>
-        </article>
-        <article class="workflow-card">
-          <span class="workflow-number">03</span>
-          <span class="workflow-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 9.2 17 19 7"/><path d="M12 3.5 20 7v5.2c0 4.5-3.4 7-8 8.5-4.6-1.5-8-4-8-8.5V7z"/></svg></span>
-          <h3>Проверь перед ответом</h3>
-          <p>Перед отправкой проверь площадку и канал. Автоматическое завершение эфира здесь не обещается — решение остаётся за тобой.</p>
-          <span class="workflow-foot">Никаких автодействий в демо</span>
-        </article>
-      </div>
-      <p class="section-footnote">Интерактивный блок — иллюстрация интерфейса, а не снимок работающего приложения. Функции и доступность действий сверяйте с установленной сборкой и ответом площадки.</p>
-    </section>
+</script>
+<link rel="modulepreload" href="./marikochat-site-rust.js" crossorigin="anonymous" integrity="sha384-f8b0y//BJhb3OWoeoAaL1iUP0QpK5WX+6zGGRWiRUy/NCGRilD7qip3pQs8U/3ax"><link rel="preload" href="./marikochat-site-rust_bg.wasm" crossorigin="anonymous" integrity="sha384-rVmtN3+oz84E3d1cdEGYOOm5u/tO3quWq65/TZ/L8SFhgmXAAIrzONSdxlkxTlM8" as="fetch" type="application/wasm"></head>
+<body><script>"use strict";
 
-    <section class="section wrap" id="access" aria-labelledby="access-title">
-      <div class="access-panel">
-        <div class="access-number-block">
-          <span class="kicker">Пробный доступ</span>
-          <strong>72<span>ч</span></strong>
-          <small>суммарной онлайн-работы</small>
-        </div>
-        <div class="access-copy">
-          <span class="kicker">Не календарные трое суток</span>
-          <h2 id="access-title">Лимит — по времени работы приложения</h2>
-          <p>Считается суммарное время работы приложения при подключении к интернету. После исчерпания лимита потребуется активировать доступ; локальные данные сохраняются. Штатный сброс или переустановка пробный период не возобновляют.</p>
-          <div class="access-actions"><a class="btn btn-glass" href="mailto:marikochatofficial@gmail.com?subject=MarikoChat%201.9.132%20access%20question">Спросить об активации</a><span>Условия и сроки дополнительного доступа здесь не указаны.</span></div>
-        </div>
-        <div class="access-orbit" aria-hidden="true"><span>72</span><i></i><i></i><i></i></div>
-      </div>
-    </section>
+(function () {
 
-    <section class="section section-download wrap" id="download" aria-labelledby="download-title">
-      <div class="download-copy">
-        <span class="kicker">Для Windows · текущая версия</span>
-        <h2 id="download-title">MarikoChat 1.9.132</h2>
-        <a class="btn btn-primary btn-download" href="https://drive.google.com/file/d/1Fqj8EDd-3F0Oq0fC8-37keuf0WZgibkA/view?usp=sharing" target="_blank" rel="noopener noreferrer">Скачать установщик <span aria-hidden="true">↗</span></a>
-        <p class="download-size">Размер файла: 264,6 МБ</p>
-      </div>
-    </section>
+    const address = '{{__TRUNK_ADDRESS__}}';
+    const base = '{{__TRUNK_WS_BASE__}}';
+    let protocol = '';
+    protocol =
+        protocol
+            ? protocol
+            : window.location.protocol === 'https:'
+                ? 'wss'
+                : 'ws';
+    const url = protocol + '://' + address + base + '.well-known/trunk/ws';
 
-    <section class="section section-faq wrap" id="faq" aria-labelledby="faq-title">
-      <div class="faq-intro"><span class="kicker">Коротко и честно</span><h2 id="faq-title">Перед подключением</h2><p>Пара ответов, чтобы не ждать от демо и интеграций лишнего.</p></div>
-      <div class="faq-list">
-        <details><summary>Что означает «интеграция тестируется»?</summary><p>Доступность и стабильность отдельных действий ещё могут различаться. Проверяйте нужный сценарий на собственном канале; одобрение платформы не заявляется.</p></details>
-        <details><summary>Любое действие будет работать на моём аккаунте?</summary><p>Не обязательно. Права и доступность отличаются по площадкам, каналам и ролям. Проверяйте результат на собственном тестовом эфире.</p></details>
-        <details><summary>Что известно о данных и приватности?</summary><p>Предварительное уведомление описывает изученный исходный снимок и границы проверки. Полный аудит сетевых передач и поведения упакованной Windows-сборки не завершён. <a href="privacy.html">Читать уведомление о конфиденциальности.</a></p></details>
-      </div>
-    </section>
-  </main>
+    class Overlay {
+        constructor() {
+            // create an overlay
+            this._overlay = document.createElement("div");
+            const style = this._overlay.style;
+            style.height = "100vh";
+            style.width = "100vw";
+            style.position = "fixed";
+            style.top = "0";
+            style.left = "0";
+            style.backgroundColor = "rgba(222, 222, 222, 0.5)";
+            style.fontFamily = "sans-serif";
+            // not sure that's the right approach
+            style.zIndex = "1000000";
+            style.backdropFilter = "blur(1rem)";
 
-  <footer class="site-footer" id="contact">
-    <div class="footer-main wrap">
-      <a class="brand footer-brand" href="#top"><img src="logo.png" alt="" width="36" height="36"><span class="brand-word">MarikoChat</span></a>
-      <p>Независимый проект. Логотипы платформ — товарные знаки их владельцев и используются только для обозначения интеграций; одобрение сервисами не заявляется.</p>
-      <div class="footer-links">
-        <a href="privacy.html">Конфиденциальность</a>
-        <a href="en.html" lang="en">English</a>
-        <a href="https://github.com/MarikoChatOfficial/marikochat-site" target="_blank" rel="noopener noreferrer">Репозиторий сайта</a>
-        <a href="mailto:marikochatofficial@gmail.com">Связаться</a>
-      </div>
-    </div>
-    <div class="footer-bottom wrap"><span>© MarikoChat · текущая рабочая сборка 1.9.132</span><a href="#top">Наверх ↑</a></div>
-  </footer>
+            const container = document.createElement("div");
+            // center it
+            container.style.position = "absolute";
+            container.style.top = "30%";
+            container.style.left = "15%";
+            container.style.maxWidth = "85%";
 
-  <script src="site-ui.js" defer></script>
-  <script src="demo.js" defer></script>
-</body>
+            this._title = document.createElement("div");
+            this._title.innerText = "Build failure";
+            this._title.style.paddingBottom = "2rem";
+            this._title.style.fontSize = "2.5rem";
+
+            this._message = document.createElement("div");
+            this._message.style.whiteSpace = "pre-wrap";
+
+            const icon= document.createElement("div");
+            icon.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="#dc3545" viewBox="0 0 16 16"><path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>';
+            this._title.prepend(icon);
+
+            container.append(this._title, this._message);
+            this._overlay.append(container);
+
+            this._inject();
+            window.setInterval(() => {
+                this._inject();
+            }, 250);
+        }
+
+        set reason(reason) {
+            this._message.textContent = reason;
+        }
+
+        _inject() {
+            if (!this._overlay.isConnected) {
+                // prepend it
+                document.body?.prepend(this._overlay);
+            }
+        }
+
+    }
+
+    class Client {
+        constructor(url) {
+            this.url = url;
+            this.poll_interval = 5000;
+            this._overlay = null;
+        }
+
+        start() {
+            const ws = new WebSocket(this.url);
+            ws.onmessage = (ev) => {
+                const msg = JSON.parse(ev.data);
+                switch (msg.type) {
+                    case "reload":
+                        this.reload();
+                        break;
+                    case "buildFailure":
+                        this.buildFailure(msg.data)
+                        break;
+                }
+            };
+            ws.onclose = () => this.onclose();
+        }
+
+        onclose() {
+            window.setTimeout(
+                () => {
+                    // when we successfully reconnect, we'll force a
+                    // reload (since we presumably lost connection to
+                    // trunk due to it being killed, so it will have
+                    // rebuilt on restart)
+                    const ws = new WebSocket(this.url);
+                    ws.onopen = () => window.location.reload();
+                    ws.onclose = () => this.onclose();
+                },
+                this.poll_interval);
+        }
+
+        reload() {
+            window.location.reload();
+        }
+
+        buildFailure({reason}) {
+            // also log the console
+            console.error("Build failed:", reason);
+
+            console.debug("Overlay", this._overlay);
+
+            if (!this._overlay) {
+                this._overlay = new Overlay();
+            }
+            this._overlay.reason = reason;
+        }
+    }
+
+    new Client(url).start();
+
+})()
+</script></body>
 </html>
