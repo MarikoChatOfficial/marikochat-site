@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080a25">
+  <meta name="description" content="MarikoChat объединяет чаты YouTube, Twitch и VK Video Live в одном окне.">
+  <title>MarikoChat — чаты эфира в одном окне</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="./style.css" integrity="sha384-iGrfVa1PSFN2ysAS7G1/s2ErP/TNTKvHAHgzt8DxyTQ7sI39i18D6WSmLgOqNNow"/>
+  <link rel="stylesheet" href="./app-demo.css" integrity="sha384-2vgwTyfBH2VOalBWYykFec+AtcaLfrfEZmeCYIl6Nbw3X9l7c02shL/+CdKlVLo2"/>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<script type="module">
+import init, * as bindings from './marikochat-site-rust.js';
+
+const wasm = await init({ module_or_path: './marikochat-site-rust_bg.wasm' });
+
+
+window.wasmBindings = bindings;
+
+
+dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
+
+</script>
+<link rel="modulepreload" href="./marikochat-site-rust.js" crossorigin="anonymous" integrity="sha384-edpzhoqojlJdC02EZQJnMjqdEtxtWdvZVo+fAksZOGFY8HT8PtVtRePSuQw8wxND"><link rel="preload" href="./marikochat-site-rust_bg.wasm" crossorigin="anonymous" integrity="sha384-UwpQ/jBn7zvFepVIiOlzJ/vWPVv4HN7THzOHZeldd5SnXsxTojunRDu0ao6D9Eei" as="fetch" type="application/wasm"></head>
+<body></body>
+</html>

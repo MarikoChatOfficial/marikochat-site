@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080a25">
+  <meta name="description" content="Privacy Policy for MarikoChat, including its Google and YouTube integration and local chat history.">
+  <meta name="robots" content="index,follow">
+  <title>Privacy Policy — MarikoChat</title>
+  <style>
+    :root { color-scheme: dark; --bg:#080a25; --panel:#10132f; --line:rgba(225,222,255,.15); --text:#f4f2ff; --muted:#c7c6dc; --link:#e4d1ff; --accent:#c6a9ff; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:radial-gradient(ellipse at 80% -10%,#25204b 0,transparent 43%),var(--bg); color:var(--text); font:16px/1.72 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    a { color:var(--link); text-underline-offset:3px; }
+    a:hover { color:#fff; }
+    .wrap { width:min(900px,calc(100% - 36px)); margin:0 auto; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:27px 0 32px; border-bottom:1px solid var(--line); }
+    .brand { color:var(--text); font-weight:750; letter-spacing:.01em; text-decoration:none; }
+    nav { display:flex; gap:9px; flex-wrap:wrap; }
+    nav a { display:inline-block; padding:6px 12px; border:1px solid var(--line); border-radius:999px; text-decoration:none; font-size:14px; }
+    main { padding:42px 0 64px; }
+    h1 { margin:0 0 8px; font-size:clamp(38px,7vw,58px); line-height:1.08; letter-spacing:-.045em; }
+    h2 { margin:31px 0 8px; font-size:23px; line-height:1.25; letter-spacing:-.02em; }
+    p,li { color:var(--muted); }
+    .meta { margin:0 0 25px; color:#aaaac7; font-size:14px; }
+    .notice { margin:22px 0 25px; padding:17px 19px; border:1px solid rgba(198,169,255,.28); border-radius:15px; background:rgba(16,19,47,.84); }
+    .notice p { margin:0; }
+    .policy { padding:0 0 36px; border-bottom:1px solid var(--line); }
+    .policy:last-of-type { margin-top:35px; }
+    .kicker { color:var(--accent); font-size:12px; font-weight:750; letter-spacing:.12em; text-transform:uppercase; }
+    ul { padding-left:23px; }
+    li { padding-left:4px; margin:5px 0; }
+    .contact { margin-top:28px; padding-top:22px; border-top:1px solid var(--line); }
+    .small { color:#a8a8c2; font-size:13px; }
+    footer { padding:0 0 38px; color:#a8a8c2; font-size:13px; }
+    @media (max-width:560px) { header { align-items:flex-start; flex-direction:column; } main { padding-top:30px; } h2 { font-size:20px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./?lang=en#top">← MarikoChat</a>
+      <nav aria-label="Language">
+        <a href="#en" lang="en">English</a>
+        <a href="#ru" lang="ru">Русский</a>
+      </nav>
+    </header>
+    <main>
+      <section class="policy" id="en" lang="en" aria-labelledby="en-title">
+        <span class="kicker">MarikoChat desktop app</span>
+        <h1 id="en-title">Privacy Policy</h1>
+        <p class="meta">Version 1.9.132 · Last updated 4 November 2026</p>
+        <div class="notice"><p>This policy explains the data used by MarikoChat's Google/YouTube integration and local chat history. The app is an independent project and is not endorsed by Google or YouTube. Features and data availability depend on the services you connect and the actions you choose.</p></div>
+
+        <h2>1. Data processed by the Google/YouTube integration</h2>
+        <p>When you choose Google sign-in and grant access, MarikoChat receives OAuth credentials and uses the YouTube authorization requested for the integration, including the <code>youtube.force-ssl</code> scope for authorized YouTube features. Depending on the feature you use, information returned by YouTube may include:</p>
+        <ul>
+          <li>YouTube channel ID and channel title, and a profile image when returned by YouTube;</li>
+          <li>active broadcast, video, or live-chat identifiers and related status;</li>
+          <li>public live-chat messages received by the app, including message text, message ID, timestamp, and public author details such as channel ID, display name, profile image, and role information when supplied by YouTube; and</li>
+          <li>text that you enter and explicitly choose to send to a YouTube live chat.</li>
+        </ul>
+        <p>The exact information depends on the connected channel, YouTube's API response, and the feature you use.</p>
+
+        <h2>2. How the data is used</h2>
+        <p>MarikoChat uses this information to confirm the connected YouTube channel, show chat content in the app, keep the local chat history described below, and perform YouTube actions that you explicitly request and that YouTube authorizes for your account. For example, when you press Send, the message text and the selected live-chat identifier are sent to YouTube so it can process that request. MarikoChat does not sell Google API data or use it for advertising.</p>
+
+        <h2>3. Local storage and retention</h2>
+        <p>OAuth credentials are stored on your device in the app's local credential store. MarikoChat uses Electron <code>safeStorage</code>, backed by the operating system's encryption facility; if that facility is unavailable, the app does not save credentials through this store.</p>
+        <p>The local message archive stores public messages actually received by MarikoChat, with related author and channel fields, on your device. It is not a copy of all historical messages on YouTube. In version 1.9.132, YouTube archive records older than 28 days are automatically removed, and the local YouTube archive is cleared after a successful YouTube sign-out. These local actions do not delete messages or other data from YouTube.</p>
+
+        <h2>4. When information is shared</h2>
+        <p>Google and YouTube receive the OAuth requests and API requests needed to provide the YouTube features you choose. When you submit a chat message, its text is sent to YouTube as part of that request. MarikoChat does not sell Google API data or disclose it to advertisers. Other platform integrations are separate; when you connect them, those providers process information under their own terms and privacy policies.</p>
+
+        <h2>5. Your choices and deletion</h2>
+        <ul>
+          <li>You can disconnect your YouTube account from MarikoChat.</li>
+          <li>You can review or revoke MarikoChat's access in your Google Account's third-party connections.</li>
+          <li>You can remove local app data from your device. A successful YouTube sign-out also clears the local YouTube message archive in version 1.9.132.</li>
+        </ul>
+        <p>Removing local data does not remove messages already posted to YouTube or delete data held by Google/YouTube. Use YouTube or Google account controls for those requests.</p>
+
+        <h2>6. Security</h2>
+        <p>Google OAuth and YouTube API requests use HTTPS. Saved OAuth credentials are protected by the operating system's encryption facility through Electron <code>safeStorage</code>. No method of storage or transmission can be guaranteed completely secure.</p>
+
+        <h2>7. Google API data policy</h2>
+        <p>MarikoChat's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+        <div class="contact">
+          <h2>Contact</h2>
+          <p>Questions about this policy or MarikoChat's data handling: <a href="mailto:marikochatofficial@gmail.com">marikochatofficial@gmail.com</a>.</p>
+          <p class="small">This policy may be updated when the app's data practices or features change. The date above identifies the latest revision.</p>
+        </div>
+      </section>
+
+      <section class="policy" id="ru" lang="ru" aria-labelledby="ru-title">
+        <span class="kicker">Настольное приложение MarikoChat</span>
+        <h1 id="ru-title">Политика конфиденциальности</h1>
+        <p class="meta">Версия 1.9.132 · Последнее обновление: 4 ноября 2026 года</p>
+        <div class="notice"><p>Политика описывает работу интеграции Google/YouTube и локального архива чатов в MarikoChat. Это независимый проект, не одобренный Google или YouTube. Доступные функции и данные зависят от подключённых сервисов и выбранных вами действий.</p></div>
+
+        <h2>1. Данные интеграции Google/YouTube</h2>
+        <p>При выбранном вами входе через Google и предоставлении доступа MarikoChat получает данные OAuth и использует запрошенное разрешение YouTube, включая область <code>youtube.force-ssl</code> для функций YouTube, требующих авторизации. В зависимости от используемой функции ответы YouTube могут содержать:</p>
+        <ul>
+          <li>идентификатор и название YouTube-канала, а также изображение профиля, если его возвращает YouTube;</li>
+          <li>идентификаторы активной трансляции, видео или live-чата и связанные статусы;</li>
+          <li>публичные сообщения live-чата, фактически полученные приложением: текст, ID сообщения, время и общедоступные сведения об авторе — например ID канала, отображаемое имя, изображение профиля и сведения о роли, если их передаёт YouTube;</li>
+          <li>текст, который вы вводите и явно отправляете в live-чат YouTube.</li>
+        </ul>
+        <p>Точный набор зависит от подключённого канала, ответа API YouTube и используемой функции.</p>
+
+        <h2>2. Как используются данные</h2>
+        <p>MarikoChat использует эти сведения, чтобы подтвердить подключённый YouTube-канал, показывать содержимое чата в приложении, вести описанный ниже локальный архив и выполнять запрошенные вами действия, разрешённые YouTube для вашего аккаунта. Например, при нажатии «Отправить» текст сообщения и идентификатор выбранного live-чата передаются YouTube для обработки запроса. MarikoChat не продаёт данные Google API и не использует их для рекламы.</p>
+
+        <h2>3. Локальное хранение и сроки</h2>
+        <p>Данные OAuth хранятся на вашем устройстве в локальном хранилище учётных данных приложения. MarikoChat использует Electron <code>safeStorage</code>, опираясь на средство шифрования операционной системы; если оно недоступно, приложение не сохраняет учётные данные через это хранилище.</p>
+        <p>Локальный архив сохраняет на устройстве публичные сообщения, фактически полученные MarikoChat, и связанные сведения об авторе и канале. Это не копия всей истории YouTube. В версии 1.9.132 записи YouTube старше 28 дней удаляются автоматически, а локальный архив YouTube очищается после успешного выхода из YouTube. Эти локальные действия не удаляют сообщения и другие данные на стороне YouTube.</p>
+
+        <h2>4. Передача данных</h2>
+        <p>Google и YouTube получают запросы OAuth и API, необходимые для выбранных вами функций YouTube. При отправке сообщения его текст передаётся YouTube в составе запроса. MarikoChat не продаёт данные Google API и не раскрывает их рекламодателям. Интеграции других платформ отделены друг от друга: при подключении соответствующие провайдеры обрабатывают сведения по собственным условиям и политикам конфиденциальности.</p>
+
+        <h2>5. Ваш выбор и удаление</h2>
+        <ul>
+          <li>Вы можете отключить YouTube-аккаунт в MarikoChat.</li>
+          <li>Вы можете проверить или отозвать доступ MarikoChat в разделе подключений сторонних приложений аккаунта Google.</li>
+          <li>Вы можете удалить локальные данные приложения с устройства. В версии 1.9.132 успешный выход из YouTube также очищает локальный архив сообщений YouTube.</li>
+        </ul>
+        <p>Удаление локальных данных не удаляет уже опубликованные на YouTube сообщения и данные, хранящиеся у Google/YouTube. Для таких запросов используйте настройки аккаунта Google или YouTube.</p>
+
+        <h2>6. Безопасность</h2>
+        <p>Запросы OAuth Google и YouTube API выполняются по HTTPS. Сохранённые данные OAuth защищаются средством шифрования операционной системы через Electron <code>safeStorage</code>. Ни один способ хранения или передачи данных не может гарантировать абсолютную безопасность.</p>
+
+        <h2>7. Политика Google API</h2>
+        <p>Использование MarikoChat информации, полученной через Google API, и её передача другим приложениям осуществляются в соответствии с <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Политикой Google API Services User Data</a>, включая требования Limited Use.</p>
+
+        <div class="contact">
+          <h2>Контакты</h2>
+          <p>Вопросы об этой политике или обработке данных MarikoChat: <a href="mailto:marikochatofficial@gmail.com">marikochatofficial@gmail.com</a>.</p>
+          <p class="small">Политика может обновляться при изменении практик обработки данных или функций приложения. Дата выше указывает последнюю редакцию.</p>
+        </div>
+      </section>
+    </main>
+    <footer>© MarikoChat · 1.9.132 · Independent project; no Google or YouTube endorsement is claimed.</footer>
+  </div>
+</body>
+</html>
