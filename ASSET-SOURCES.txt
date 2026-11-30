@@ -1,0 +1,20 @@
+Third-party platform marks used by the MarikoChat site
+
+These files are copied without recolouring from official platform sources and are shown only to identify the integrations. They do not imply endorsement by those services.
+
+YouTube
+- Brand resources: https://brand.youtube/youtube-logo
+- Icon resources: https://brand.youtube/youtube-icon
+- youtube-play.png: yt_icon_red_digital.png from the official YouTube Icon download.
+- youtube-wordmark-white.png: yt_logo_fullcolor_white_digital.png from the official YouTube Logo download.
+
+Twitch
+- Official brand assets: https://brand.twitch.com/
+- twitch-glitch-white.svg: Glitch / White / glitch_flat_white.svg, selected for use on the site’s dark background.
+- twitch-wordmark-flat-white.svg: Twitch Wordmark / Flat Wordmark / White / twitch_wordmark_flat_white.svg.
+
+VK Video Live
+- Official service: https://live.vkvideo.ru/
+- vk-video-live-icon.png: product favicon referenced by the official live.vkvideo.ru page and its web manifest.
+
+Use current assets and follow each brand's own guidelines if changing the site or publishing a new derivative. The MarikoChat site does not claim to be affiliated with or approved by YouTube, Twitch, or VK.

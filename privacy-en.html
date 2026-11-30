@@ -3,20 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b0912">
+  <meta name="theme-color" content="#080b2a">
   <meta name="description" content="Preliminary privacy and data notice for MarikoChat 1.9.132.">
   <title>Privacy — MarikoChat 1.9.132</title>
   <link rel="icon" href="logo.png">
   <link rel="stylesheet" href="site.css">
 </head>
-<body>
-  <video class="scene-video" autoplay muted loop playsinline aria-hidden="true"><source src="sakura-background.mp4" type="video/mp4"></video>
+<body class="privacy-page">
+  <div class="scene-media" aria-hidden="true">
+    <video class="scene-video is-active" data-scene-video muted playsinline preload="metadata" poster="auth-background130.jpg"><source src="auth-animation130.mp4" type="video/mp4"></video>
+    <video class="scene-video" data-scene-video muted playsinline preload="metadata" poster="auth-background130.jpg"><source src="auth-animation130.mp4" type="video/mp4"></video>
+  </div>
   <div class="scene-shade" aria-hidden="true"></div>
   <main class="wrap privacy-wrap">
     <a class="privacy-back" href="en.html">← MarikoChat</a> · <a href="privacy.html" lang="ru">Русский</a>
     <h1>Privacy</h1>
     <p class="microcopy">Preliminary notice for current build 1.9.132 · updated 4 November 2026</p>
     <div class="privacy-note"><b>Scope.</b> The MarikoChat.exe download link was checked: the file is 264,584,192 bytes and its SHA-256 matches the verified 1.9.132 build. A full audit of network requests and all Windows runtime behavior is not complete. Do not connect accounts containing sensitive data. This notice does not claim Google, YouTube, Twitch, or VK approval, nor does it guarantee compliance with their policies.</div>
+    <div class="privacy-brands" aria-label="Platforms mentioned in this notice">
+      <span><img src="brand-assets/youtube-play.png" alt="">YouTube</span>
+      <span><img src="brand-assets/twitch-glitch-white.svg" alt="">Twitch</span>
+      <span><img src="brand-assets/vk-video-live-icon.png" alt="">VK Video Live</span>
+    </div>
 
     <h2>Data that may be processed</h2>
     <p>When chats are connected, the app may receive visible messages and related information such as platform, channel, or stream identifiers; author IDs and names; message text; and timestamps. Selected features may also process the result of a requested action. The exact data depends on the platform, its API, granted permissions, and enabled modules.</p>
@@ -37,5 +45,6 @@
     <p>For privacy or local-data questions, contact <a href="mailto:marikochatofficial@gmail.com">marikochatofficial@gmail.com</a>.</p>
     <p class="privacy-footer"><a href="en.html">Homepage</a> · <a href="index.html" lang="ru">Русская версия</a></p>
   </main>
+  <script src="site-ui.js" defer></script>
 </body>
 </html>

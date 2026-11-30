@@ -3,212 +3,240 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="MarikoChat 1.9.132 is the current working Windows build for YouTube, Twitch, and VK Video Live chats in one workspace.">
-  <meta name="theme-color" content="#0b0912">
+  <meta name="description" content="MarikoChat 1.9.132 is the current working Windows build. YouTube, Twitch, and VK Video Live chats in one workspace.">
+  <meta name="theme-color" content="#080b2a">
   <title>MarikoChat 1.9.132 — livestream chats in one window</title>
   <link rel="icon" href="logo.png">
   <link rel="stylesheet" href="site.css">
 </head>
-<body>
-  <!-- The video is the only background layer; no static image is placed beneath it. -->
-  <video class="scene-video" autoplay muted loop playsinline aria-hidden="true">
-    <source src="sakura-background.mp4" type="video/mp4">
-  </video>
+<body class="home-page">
+  <div class="scene-media" aria-hidden="true">
+    <video class="scene-video is-active" data-scene-video muted playsinline preload="metadata" poster="auth-background130.jpg">
+      <source src="auth-animation130.mp4" type="video/mp4">
+    </video>
+    <video class="scene-video" data-scene-video muted playsinline preload="metadata" poster="auth-background130.jpg">
+      <source src="auth-animation130.mp4" type="video/mp4">
+    </video>
+  </div>
   <div class="scene-shade" aria-hidden="true"></div>
 
   <header class="site-header">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#top"><img src="logo.png" alt=""><span>MarikoChat</span></a>
+      <a class="brand" href="#top" aria-label="MarikoChat — back to top">
+        <img src="logo.png" alt="" width="40" height="40">
+        <span class="brand-word">MarikoChat</span>
+        <span class="brand-caption">LIVESTREAM CHATS</span>
+      </a>
       <div class="navlinks">
         <a href="#platforms">Platforms</a>
-        <a href="#start">Getting started</a>
-        <a href="#download">Download</a>
+        <a href="#how">How it works</a>
+        <a href="#access">Trial access</a>
         <span class="lang-switch"><a href="index.html" lang="ru">RU</a><span aria-hidden="true">/</span><a href="en.html" aria-current="page" lang="en">EN</a></span>
-        <a class="btn btn-primary btn-small" href="#download">Download 1.9.132</a>
+        <a class="btn btn-primary btn-small" href="#download">Download 1.9.132 <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
   </header>
 
-  <main id="top">
-    <section class="hero wrap" aria-labelledby="hero-title">
+  <aside class="quick-rail" aria-label="Quick page navigation">
+    <a class="rail-link is-current" href="#top" data-rail-target="top" aria-label="Top" aria-current="location" title="Top">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10.6 8.5-7 8.5 7v9.1a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M9 21.5v-7h6v7"/></svg><span class="rail-label">Top</span>
+    </a>
+    <a class="rail-link" href="#platforms" data-rail-target="platforms" aria-label="Platforms" title="Platforms">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span class="rail-label">Platforms</span>
+    </a>
+    <a class="rail-link" href="#how" data-rail-target="how" aria-label="How it works" title="How it works">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.3"/><circle cx="19" cy="6" r="2.3"/><circle cx="12" cy="18" r="2.3"/><path d="M7.3 6h9.4M6.4 8l4.2 7.8m7-7.8-4.2 7.8"/></svg><span class="rail-label">How it works</span>
+    </a>
+    <a class="rail-link" href="#access" data-rail-target="access" aria-label="Trial access" title="Trial access">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.7"/><path d="M12 7v5l3.4 2"/><path d="M5.3 4.8 3.8 6.3m14.9-1.5 1.5 1.5"/></svg><span class="rail-label">Trial access</span>
+    </a>
+    <a class="rail-link" href="#download" data-rail-target="download" aria-label="Download" title="Download">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11m0 0 4.2-4.2M12 14.5l-4.2-4.2"/><path d="M4.5 16.5v3a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-3"/></svg><span class="rail-label">Download</span>
+    </a>
+  </aside>
+
+  <main>
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <span class="eyebrow"><i class="status-dot" aria-hidden="true"></i> Windows · current build 1.9.132</span>
+        <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Windows <span class="eyebrow-divider" aria-hidden="true">/</span> current working build 1.9.132</div>
         <h1 id="hero-title">Livestream chats.<br><span class="gradient">One window.</span></h1>
-        <p class="lead">MarikoChat 1.9.132 is the current working Windows build. It brings YouTube, Twitch, and VK Video Live chats into one workspace; available actions depend on the channel, account permissions, and each platform's limits.</p>
+        <p class="lead">MarikoChat brings YouTube, Twitch, and VK Video Live chats into one workspace. Integrations are still being tested; available actions depend on the platform, channel, and account permissions.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#platforms">Explore platforms</a>
-          <a class="btn btn-secondary" href="#start">Getting started</a>
+          <a class="btn btn-primary" href="#download">Download 1.9.132 <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-glass" href="#workspace">Try the interactive mockup <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="microcopy">The interactive preview below is an interface mockup, not a screenshot of a running app. Its sample messages are fictional.</p>
-        <div class="trust-row" aria-label="Important notes">
-          <span class="trust-pill"><b>3</b> platforms listed in project materials</span>
-          <span class="trust-pill">New platforms only after review</span>
-          <span class="trust-pill">You decide when a stream has ended</span>
+        <div class="platform-strip" aria-label="Platforms listed in the current build">
+          <span class="platform-chip"><img src="brand-assets/youtube-play.png" alt="" width="28" height="28"><span>YouTube</span></span>
+          <span class="platform-chip"><img src="brand-assets/twitch-glitch-white.svg" alt="" width="24" height="28"><span>Twitch</span></span>
+          <span class="platform-chip"><img src="brand-assets/vk-video-live-icon.png" alt="" width="28" height="28"><span>VK Video Live</span></span>
         </div>
+        <p class="hero-footnote"><span class="tiny-lock" aria-hidden="true">◎</span> The sample messages are fictional: this mockup does not connect to accounts or send anything.</p>
       </div>
 
-      <div class="preview-wrap">
-        <div class="preview-glow" aria-hidden="true"></div>
-        <div class="demo-window" aria-label="Interactive MarikoChat chat mockup">
-          <div class="demo-titlebar">
-            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="demo-title">MarikoChat · interface mockup</span>
-            <span class="demo-live"><i aria-hidden="true"></i> sample</span>
+      <div class="hero-visual">
+        <div class="orbit-glow orbit-one" aria-hidden="true"></div>
+        <div class="orbit-glow orbit-two" aria-hidden="true"></div>
+        <section class="workspace-card" id="workspace" aria-labelledby="workspace-title">
+          <div class="window-topbar">
+            <span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window-app"><img src="logo.png" alt="" width="22" height="22"><b id="workspace-title">MarikoChat</b></span>
+            <span class="window-mode"><i aria-hidden="true"></i> INTERACTIVE MOCKUP</span>
           </div>
-          <div class="demo-body">
-            <div class="demo-sidebar" role="group" aria-label="Choose a sample chat">
-              <p class="demo-section-label">Feed</p>
-              <button class="demo-tab demo-all" type="button" data-demo-platform="all" aria-pressed="true"><span class="plat-mark">ALL</span><span>All chats</span><span class="demo-count">3</span></button>
-              <p class="demo-section-label">Channels</p>
-              <button class="demo-tab" type="button" data-demo-platform="youtube" aria-pressed="false"><span class="plat-mark mark-yt">YT</span><span>YouTube</span></button>
-              <button class="demo-tab" type="button" data-demo-platform="twitch" aria-pressed="false"><span class="plat-mark mark-tw">T</span><span>Twitch</span></button>
-              <button class="demo-tab" type="button" data-demo-platform="vk" aria-pressed="false"><span class="plat-mark mark-vk">VK</span><span>VK Live</span></button>
-            </div>
-            <div class="demo-chat">
-              <div class="demo-chatbar">
-                <span class="demo-channel-mark demo-all" id="demoChannelMark">ALL</span>
-                <span class="demo-channel-title"><b id="demoChannelTitle">All chats</b><small id="demoChannelSubtitle">3 platforms · sample feed</small></span>
-                <span class="demo-filter">sample messages</span>
+          <div class="workspace-body">
+            <aside class="source-sidebar" aria-label="Filter messages by platform">
+              <span class="sidebar-label">SOURCES</span>
+              <button class="source-filter is-selected" type="button" data-demo-platform="all" aria-label="Show all chats" aria-pressed="true">
+                <span class="filter-icon filter-all" aria-hidden="true"><img src="brand-assets/youtube-play.png" alt=""><img src="brand-assets/twitch-glitch-white.svg" alt=""><img src="brand-assets/vk-video-live-icon.png" alt=""></span>
+                <span class="filter-name">All chats</span><span class="filter-count">4</span>
+              </button>
+              <span class="sidebar-label sidebar-label-spaced">PLATFORMS</span>
+              <button class="source-filter" type="button" data-demo-platform="youtube" aria-label="Show YouTube messages" aria-pressed="false">
+                <span class="filter-icon"><img src="brand-assets/youtube-play.png" alt=""></span><span class="filter-name">YouTube</span>
+              </button>
+              <button class="source-filter" type="button" data-demo-platform="twitch" aria-label="Show Twitch messages" aria-pressed="false">
+                <span class="filter-icon"><img src="brand-assets/twitch-glitch-white.svg" alt=""></span><span class="filter-name">Twitch</span>
+              </button>
+              <button class="source-filter" type="button" data-demo-platform="vk" aria-label="Show VK Video Live messages" aria-pressed="false">
+                <span class="filter-icon"><img src="brand-assets/vk-video-live-icon.png" alt=""></span><span class="filter-name">VK Video Live</span>
+              </button>
+            </aside>
+            <div class="chat-panel">
+              <div class="chat-topline">
+                <span class="channel-mark" id="demoChannelMark" aria-hidden="true"></span>
+                <span class="chat-title"><b id="demoChannelTitle">All chats</b><small id="demoChannelSubtitle">3 platforms · sample messages</small></span>
+                <span class="demo-badge"><i aria-hidden="true"></i> DEMO</span>
               </div>
-              <div class="demo-messages" id="demoMessages" role="tabpanel" aria-label="Sample messages" tabindex="0" aria-live="polite" aria-relevant="additions text"></div>
-              <div class="demo-composer" aria-hidden="true"><span>Write a message…</span><span class="send-mini">➤</span></div>
+              <div class="demo-messages" id="demoMessages" role="list" aria-label="Fictional chat messages" tabindex="0" aria-live="polite" aria-relevant="additions text"></div>
+              <div class="chat-composer" aria-hidden="true"><span class="composer-lock">◎</span><span>Demo · messages are not sent</span><span class="composer-send">➤</span></div>
             </div>
           </div>
-        </div>
-        <p class="demo-caption">Hover over or select a platform to switch the mockup.</p>
-        <p class="demo-notice">This demo does not connect to accounts or send messages.</p>
+          <div class="window-caption"><span><i class="caption-dot" aria-hidden="true"></i> Switch filters to explore the feed</span><span>NOT CONNECTED</span></div>
+        </section>
+        <span class="visual-tag visual-tag-top"><span class="tag-pulse"></span>Several chats, one view</span>
+        <span class="visual-tag visual-tag-bottom">Interface mockup <span aria-hidden="true">✦</span></span>
       </div>
     </section>
 
-    <section class="section" id="platforms">
-      <div class="wrap">
-        <div class="section-heading">
-          <span class="kicker">Platforms</span>
-          <h2>Three chats in current build 1.9.132</h2>
-          <p>The current build lists YouTube, Twitch, and VK Video Live. Integrations are being tested; available actions depend on chat availability, the account, and each platform's permissions.</p>
-        </div>
-        <div class="platform-grid">
-          <article class="platform-card">
-            <div class="platform-head"><span class="platform-icon youtube">YT</span><h3>YouTube</h3><span class="platform-state">under test</span></div>
-            <p>Livestream chat. Availability depends on whether chat is enabled, the stream type, and the connected account's permissions.</p>
-            <details><summary>Actions and permissions</summary><p>Signing in with Google does not mean every action is supported. Test on your own stream; MarikoChat does not claim Google or YouTube approval.</p></details>
-          </article>
-          <article class="platform-card">
-            <div class="platform-head"><span class="platform-icon twitch">T</span><h3>Twitch</h3><span class="platform-state">under test</span></div>
-            <p>Channel chat. Sending and moderation actions depend on the granted permissions and your role on the channel.</p>
-            <details><summary>Permissions and actions</summary><p>The presence of a control does not guarantee that an operation is available to a particular account. Check the result in Twitch and against its response.</p></details>
-          </article>
-          <article class="platform-card">
-            <div class="platform-head"><span class="platform-icon vk">VK</span><h3>VK Video Live</h3><span class="platform-state">under test</span></div>
-            <p>VK Video Live channel chat. Available operations are limited by the platform's authorization and API.</p>
-            <details><summary>Limitations</summary><p>Not every action is available through the integration. If the platform has not confirmed an operation, do not treat it as completed; check VK's website if needed.</p></details>
-          </article>
-        </div>
-        <div class="platform-disclaimer"><b>Important:</b> 1.9.132 is the current working build; integrations are still being tested. The list is not a guarantee of error-free operation or platform approval; verify each connection and action on the platform itself.</div>
+    <section class="section wrap" id="platforms" aria-labelledby="platforms-title">
+      <div class="section-heading">
+        <span class="kicker">Message sources</span>
+        <h2 id="platforms-title">Three platforms.<br class="desktop-break"> Three sets of rules.</h2>
+        <p>Build 1.9.132 lists YouTube, Twitch, and VK Video Live. Test the scenarios you need on your own channel: available actions, chat availability, and account permissions differ.</p>
+      </div>
+      <div class="platform-grid">
+        <article class="platform-card platform-youtube">
+          <div class="platform-card-top"><span class="platform-status"><i aria-hidden="true"></i> INTEGRATION UNDER TEST</span><span class="platform-index">01</span></div>
+          <div class="platform-brand platform-brand-youtube"><img class="platform-wordmark youtube-wordmark" src="brand-assets/youtube-wordmark-white.png" alt="YouTube"></div>
+          <p>Livestream chat. Message availability and actions depend on stream settings and the connected account's permissions.</p>
+          <details><summary>What to check</summary><p>Test sign-in and chat access on your own stream. Signing in with Google does not mean YouTube approval or that every operation is available.</p></details>
+        </article>
+        <article class="platform-card platform-twitch">
+          <div class="platform-card-top"><span class="platform-status"><i aria-hidden="true"></i> INTEGRATION UNDER TEST</span><span class="platform-index">02</span></div>
+          <div class="platform-brand platform-brand-twitch"><img class="platform-wordmark twitch-wordmark" src="brand-assets/twitch-wordmark-flat-white.svg" alt="Twitch"></div>
+          <p>Channel chat. Sending messages and moderation depend on the user's role, granted permissions, and the platform's response.</p>
+          <details><summary>What to check</summary><p>Confirm the result on Twitch itself. A button in the interface does not guarantee that an operation is allowed for a particular account.</p></details>
+        </article>
+        <article class="platform-card platform-vk">
+          <div class="platform-card-top"><span class="platform-status"><i aria-hidden="true"></i> INTEGRATION UNDER TEST</span><span class="platform-index">03</span></div>
+          <div class="platform-brand platform-brand-vk"><img class="platform-service-icon" src="brand-assets/vk-video-live-icon.png" alt=""><span>VK Video Live</span></div>
+          <p>VK Video Live chat. Available operations are limited by authorization, the API, and each channel's settings.</p>
+          <details><summary>What to check</summary><p>If the platform has not confirmed an action, do not assume it succeeded. Check VK Video Live if needed.</p></details>
+        </article>
+      </div>
+      <div class="notice-line"><span class="notice-mark" aria-hidden="true">i</span><p><b>Note:</b> 1.9.132 is the current working build, but the integrations are still being tested. MarikoChat does not claim platform approval or promise that every feature will work without errors.</p></div>
+    </section>
 
-        <div class="mini-demo-section">
-          <div class="mini-demo-copy">
-            <span class="kicker">Try the mockup</span>
-            <h3>One feed or one channel</h3>
-            <p>Select a filter to see how messages from different platforms might appear. These are fictional examples, not real users or livestream messages.</p>
-            <div class="demo-selector" role="group" aria-label="Show sample messages">
-              <button type="button" data-demo-platform="all" aria-pressed="true">All chats</button>
-              <button type="button" data-demo-platform="youtube" aria-pressed="false">YouTube</button>
-              <button type="button" data-demo-platform="twitch" aria-pressed="false">Twitch</button>
-              <button type="button" data-demo-platform="vk" aria-pressed="false">VK Live</button>
-            </div>
-          </div>
-          <div class="mini-feed" id="demoMessagesMirror" aria-label="Sample message feed"></div>
+    <section class="section section-how wrap" id="how" aria-labelledby="how-title">
+      <div class="section-heading">
+        <span class="kicker">The idea</span>
+        <h2 id="how-title">More than “one feed.”<br>A clearer route.</h2>
+        <p>The mockup above shows the shared workspace concept. These three steps explain what to look at when checking an integration.</p>
+      </div>
+      <div class="workflow-grid">
+        <article class="workflow-card">
+          <span class="workflow-number">01</span>
+          <span class="workflow-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 9h8M8 12h5M8 15h7"/><circle cx="17" cy="15" r="2.2"/></svg></span>
+          <h3>Connect your channel</h3>
+          <p>Choose a platform and use its provided sign-in flow. Grant only the permissions needed for your test.</p>
+          <span class="workflow-foot">Start with a test stream</span>
+        </article>
+        <article class="workflow-card workflow-card-featured">
+          <span class="workflow-number">02</span>
+          <span class="workflow-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="12" r="2.5"/><circle cx="15" cy="18" r="2.5"/></svg></span>
+          <h3>Choose a source</h3>
+          <p>In the mockup, the left filter switches between all messages and one platform. Each message keeps its source label.</p>
+          <span class="workflow-foot">The filter works here in the demo</span>
+        </article>
+        <article class="workflow-card">
+          <span class="workflow-number">03</span>
+          <span class="workflow-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 9.2 17 19 7"/><path d="M12 3.5 20 7v5.2c0 4.5-3.4 7-8 8.5-4.6-1.5-8-4-8-8.5V7z"/></svg></span>
+          <h3>Check before replying</h3>
+          <p>Verify the platform and channel before sending. Automatic stream-end actions are not promised; the decision stays with you.</p>
+          <span class="workflow-foot">No automatic actions in this mockup</span>
+        </article>
+      </div>
+      <p class="section-footnote">The interactive block is an interface illustration, not a screenshot of a running app. Check features against the installed build and the platform's response.</p>
+    </section>
+
+    <section class="section wrap" id="access" aria-labelledby="access-title">
+      <div class="access-panel">
+        <div class="access-number-block">
+          <span class="kicker">Trial access</span>
+          <strong>72<span>h</span></strong>
+          <small>total online runtime</small>
         </div>
+        <div class="access-copy">
+          <span class="kicker">Not three calendar days</span>
+          <h2 id="access-title">The limit counts app runtime</h2>
+          <p>It counts the app's total runtime while connected to the internet. Once used, access must be activated; local data remains saved. A normal reset or reinstall does not restart the trial.</p>
+          <div class="access-actions"><a class="btn btn-glass" href="mailto:marikochatofficial@gmail.com?subject=MarikoChat%201.9.132%20access%20question">Ask about activation</a><span>No terms or duration for additional access are stated here.</span></div>
+        </div>
+        <div class="access-orbit" aria-hidden="true"><span>72</span><i></i><i></i><i></i></div>
       </div>
     </section>
 
-    <section class="section" id="features">
-      <div class="wrap">
-        <div class="section-heading">
-          <span class="kicker">The idea</span>
-          <h2>Several chats at a glance</h2>
-          <p>The cards below describe the interface concept. The actual feature set and behavior on each platform depend on the installed build and real permissions.</p>
-        </div>
-        <div class="feature-grid">
-          <article class="feature-card"><span class="feature-symbol">≋</span><h3>Combined feed</h3><p>The mockup places messages from different platforms together and labels each source.</p><span class="more">Interface illustration</span></article>
-          <article class="feature-card"><span class="feature-symbol">▤</span><h3>Channel filter</h3><p>Choose one platform or channel to focus on its messages.</p><span class="more">Check your app build</span></article>
-          <article class="feature-card"><span class="feature-symbol">➤</span><h3>Choose before replying</h3><p>Before sending, check the selected platform and channel. The mockup does not send messages.</p><span class="more">The user stays in control</span></article>
-          <article class="feature-card"><span class="feature-symbol">◈</span><h3>Future platforms</h3><p>New integrations are considered only after API, security, and service-policy reviews.</p><span class="more">No confirmed names or dates yet</span></article>
-        </div>
+    <section class="section section-download wrap" id="download" aria-labelledby="download-title">
+      <div class="download-copy">
+        <span class="kicker">Current working build · Windows</span>
+        <h2 id="download-title">Start with MarikoChat 1.9.132</h2>
+        <p>The button opens the verified MarikoChat.exe installer. Check the filename and checksum before running it.</p>
+        <a class="btn btn-primary btn-download" href="https://drive.google.com/file/d/1Fqj8EDd-3F0Oq0fC8-37keuf0WZgibkA/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download installer <span aria-hidden="true">↗</span></a>
+        <p class="download-warning">Google Drive may warn that it could not scan this large EXE. That warning does not replace checking the version and SHA-256.</p>
+      </div>
+      <div class="download-specs" aria-label="Installer details">
+        <div class="spec-row"><span>Version</span><b>1.9.132 · current</b></div>
+        <div class="spec-row"><span>File</span><b>MarikoChat.exe</b></div>
+        <div class="spec-row"><span>Size</span><b>264.6 MB <small>(264,584,192 bytes)</small></b></div>
+        <div class="spec-row spec-hash"><span>SHA-256</span><code id="installerHash">3795bee223b7dcab9731565ef64344370a8d1b67d56e0898003b0cd317aa2f5e</code><button class="copy-hash" type="button" data-copy-target="installerHash" data-copy-label="Copy" data-copy-done="Copied" data-copy-failed="Copy failed">Copy</button></div>
+        <div class="spec-confirm"><span aria-hidden="true">✓</span> The linked file was checked against version 1.9.132</div>
       </div>
     </section>
 
-    <section class="section" id="start">
-      <div class="wrap">
-        <div class="section-heading">
-          <span class="kicker">First steps</span>
-          <h2>Getting started</h2>
-          <p>Connect only channels you own, and check where every action is directed.</p>
-        </div>
-        <div class="steps-grid">
-          <article class="step-card"><span class="step-number">01</span><h3>Download 1.9.132</h3><p>Use the download button and check that the filename is MarikoChat.exe. The SHA-256 checksum is listed below.</p></article>
-          <article class="step-card"><span class="step-number">02</span><h3>Install the app</h3><p>Run the installer and follow its prompts. Do not choose a data reset unless you understand what it removes.</p></article>
-          <article class="step-card"><span class="step-number">03</span><h3>Connect your channel</h3><p>Choose a platform in the app and complete its provided sign-in flow. Grant only the permissions you need.</p></article>
-          <article class="step-card"><span class="step-number">04</span><h3>Check the destination</h3><p>Open the combined feed or an individual channel. Before sending a message, re-check the selected platform.</p></article>
-        </div>
-        <div class="access-box"><div><b>Trial access — 72 hours of online use</b><p>The limit counts total app runtime while connected to the internet, not three calendar days. After it is used, the workspace is locked until access is activated; your data remains saved. A normal reset or reinstall does not restart the trial.</p></div><span class="access-badge">72 h · 3 days</span></div>
-        <div class="access-box"><div><b>Stream control is manual</b><p>Do not rely on automatic stream-end detection. Check the stream status on the platform itself and make the decision yourself.</p></div><span class="access-badge">Your decision comes first</span></div>
-      </div>
-    </section>
-
-    <section class="section" id="roadmap">
-      <div class="wrap">
-        <div class="section-heading"><span class="kicker">What comes next</span><h2>Expand only after review</h2><p>New chat integrations are not announced in advance: technical feasibility, service terms, and real-world behavior must be checked first.</p></div>
-        <div class="platform-grid">
-          <article class="status-card"><span class="status-type">Now · current build</span><h3>YouTube, Twitch, VK Video Live</h3><p>These three chats are listed for build 1.9.132. Check specific scenarios on your own test stream; permissions and available actions differ by platform.</p></article>
-          <article class="status-card"><span class="status-type">Next · research</span><h3>Other platforms</h3><p>Adding other chats depends on reviewing official access, security, and platform policies. No additional names or dates are confirmed yet.</p></article>
-          <article class="status-card"><span class="status-type">No promises</span><h3>No automatic stream-end actions</h3><p>This site does not promise automatic detection that a livestream has ended. The user decides when to end the stream and what to do next.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="download">
-      <div class="wrap">
-        <div class="section-heading"><span class="kicker">Download</span><h2>MarikoChat 1.9.132 for Windows</h2><p>The current working build. The file at this Google Drive link has been verified as version 1.9.132; check the filename and SHA-256 before running it.</p></div>
-        <div class="download-panel">
-          <article class="download-card">
-            <span class="kicker">Installer · Windows</span>
-            <h3>MarikoChat.exe · 1.9.132</h3>
-            <p>The Google Drive file's size and SHA-256 match the verified 1.9.132 installer.</p>
-            <a class="btn btn-primary" href="https://drive.google.com/file/d/1Fqj8EDd-3F0Oq0fC8-37keuf0WZgibkA/view?usp=sharing" target="_blank" rel="noopener noreferrer">↓ Download 1.9.132</a>
-            <small class="file-meta">264.6 MB (264,584,192 bytes) · SHA-256 3795bee223b7dcab9731565ef64344370a8d1b67d56e0898003b0cd317aa2f5e</small>
-          </article>
-          <article class="download-card">
-            <span class="kicker">Trial access</span>
-            <h3>72 hours of online runtime</h3>
-            <p>When the trial limit is used, the app asks you to activate access; your data stays saved. Contact the developer to ask whether additional access is available.</p>
-            <a class="btn btn-secondary" href="mailto:marikochatofficial@gmail.com?subject=MarikoChat%201.9.132%20access%20question">Ask about access</a>
-            <small class="file-meta">A normal reset or reinstall does not renew the trial. This page does not specify the terms or duration of any additional access.</small>
-          </article>
-        </div>
-        <p class="download-notice">Google Drive may show a warning that it could not scan this large EXE. Verify the version and SHA-256 shown here before running it.</p>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <div class="wrap">
-        <div class="section-heading"><span class="kicker">Contact</span><h2>Found an issue or want to help?</h2><p>Include your Windows version, reproduction steps, and the error message. Do not send passwords, OAuth tokens, or viewers' personal information.</p></div>
-        <div class="contact-card"><a href="mailto:marikochatofficial@gmail.com">marikochatofficial@gmail.com</a><span class="microcopy">Test project · feature availability may vary</span></div>
+    <section class="section section-faq wrap" id="faq" aria-labelledby="faq-title">
+      <div class="faq-intro"><span class="kicker">Straight answers</span><h2 id="faq-title">Before connecting</h2><p>A few notes to set expectations for the mockup and integrations.</p></div>
+      <div class="faq-list">
+        <details><summary>What does “integration under test” mean?</summary><p>Availability and reliability may vary for individual actions. Test the scenario you need on your own channel; no platform approval is claimed.</p></details>
+        <details><summary>Will every action work with my account?</summary><p>Not necessarily. Permissions and availability vary by platform, channel, and role. Test on your own stream.</p></details>
+        <details><summary>What is known about data and privacy?</summary><p>The preliminary notice describes the source snapshot reviewed and the limits of the review. A full audit of network transfers and packaged Windows behavior is not complete. <a href="privacy-en.html">Read the privacy notice.</a></p></details>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-row">
-      <span>© MarikoChat · current build 1.9.132</span>
-      <nav class="footer-links" aria-label="Footer links">
+  <footer class="site-footer" id="contact">
+    <div class="footer-main wrap">
+      <a class="brand footer-brand" href="#top"><img src="logo.png" alt="" width="36" height="36"><span class="brand-word">MarikoChat</span></a>
+      <p>Independent project. Platform logos are their owners' trademarks and are used only to identify integrations; no service endorsement is claimed.</p>
+      <div class="footer-links">
         <a href="privacy-en.html">Privacy</a>
+        <a href="index.html" lang="ru">Русская версия</a>
         <a href="https://github.com/MarikoChatOfficial/marikochat-site" target="_blank" rel="noopener noreferrer">Website repository</a>
-        <a href="#top">Back to top ↑</a>
-      </nav>
+        <a href="mailto:marikochatofficial@gmail.com">Contact</a>
+      </div>
     </div>
+    <div class="footer-bottom wrap"><span>© MarikoChat · current working build 1.9.132</span><a href="#top">Back to top ↑</a></div>
   </footer>
+
+  <script src="site-ui.js" defer></script>
   <script src="demo.js" defer></script>
 </body>
 </html>

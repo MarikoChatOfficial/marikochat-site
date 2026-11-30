@@ -1,41 +1,41 @@
 (() => {
   'use strict';
 
+  const platforms = {
+    youtube: {label: 'YouTube', logo: 'brand-assets/youtube-play.png'},
+    twitch: {label: 'Twitch', logo: 'brand-assets/twitch-glitch-white.svg'},
+    vk: {label: 'VK Video Live', logo: 'brand-assets/vk-video-live-icon.png'}
+  };
+
   const samples = {
     all: {
-      title: 'Все чаты', subtitle: '3 площадки · пример ленты', mark: 'ALL', markClass: 'demo-all',
+      title: 'Все чаты', subtitle: '3 площадки · примеры сообщений',
       rows: [
-        ['М', 'Мария', 'Привет! Слышно хорошо 👋', 'YouTube'],
-        ['К', 'kitten_tv', 'Классная тема оформления!', 'Twitch'],
-        ['А', 'Алексей', 'Уже подключил VK, всё в одном окне', 'VK Live'],
-        ['С', 'streamer', 'Спасибо, рад видеть всех здесь 💜', 'YouTube']
+        {initial: 'М', name: 'Мира', text: 'Привет! Видно, что чат собран в одной ленте 👋', source: 'youtube'},
+        {initial: 'К', name: 'kitten_tv', text: 'Фильтр помогает быстро найти нужный канал.', source: 'twitch'},
+        {initial: 'А', name: 'Алексей', text: 'А у сообщения можно проверить источник?', source: 'vk'},
+        {initial: 'Н', name: 'Nika', text: 'Да, рядом с каждым примером есть значок площадки ✨', source: 'youtube'}
       ]
     },
     youtube: {
-      title: 'YouTube · пример канала', subtitle: 'вымышленная лента', mark: 'YT', markClass: 'youtube',
+      title: 'YouTube', subtitle: 'пример сообщений · канал YouTube',
       rows: [
-        ['М', 'Мария', 'Привет! Слышно хорошо 👋', 'YouTube'],
-        ['Д', 'den_stream', 'Отправил вопрос в чат', 'YouTube'],
-        ['С', 'streamer', 'Спасибо, рад видеть всех здесь 💜', 'YouTube'],
-        ['Н', 'Ника', 'Удачного эфира!', 'YouTube']
+        {initial: 'М', name: 'Мира', text: 'Привет! Видно, что чат собран в одной ленте 👋', source: 'youtube'},
+        {initial: 'Н', name: 'Nika', text: 'Да, рядом с каждым примером есть значок площадки ✨', source: 'youtube'}
       ]
     },
     twitch: {
-      title: 'Twitch · пример канала', subtitle: 'вымышленная лента', mark: 'T', markClass: 'twitch',
+      title: 'Twitch', subtitle: 'пример сообщений · канал Twitch',
       rows: [
-        ['К', 'kitten_tv', 'Классная тема оформления!', 'Twitch'],
-        ['В', 'varya_live', 'Какой сегодня план?', 'Twitch'],
-        ['С', 'streamer', 'Сейчас покажу новую функцию', 'Twitch'],
-        ['П', 'pixelfox', 'Ждём 👀', 'Twitch']
+        {initial: 'К', name: 'kitten_tv', text: 'Фильтр помогает быстро найти нужный канал.', source: 'twitch'},
+        {initial: 'Р', name: 'pixelfox', text: 'Удобно видеть источник рядом с сообщением 👀', source: 'twitch'}
       ]
     },
     vk: {
-      title: 'VK Video Live · пример', subtitle: 'вымышленная лента', mark: 'VK', markClass: 'vk',
+      title: 'VK Video Live', subtitle: 'пример сообщений · канал VK Video Live',
       rows: [
-        ['А', 'Алексей', 'Уже подключил VK, всё в одном окне', 'VK Live'],
-        ['Л', 'luna', 'Добрый вечер! ✨', 'VK Live'],
-        ['С', 'streamer', 'Всем привет!', 'VK Live'],
-        ['Р', 'roma', 'Удобно видеть все чаты вместе', 'VK Live']
+        {initial: 'А', name: 'Алексей', text: 'А у сообщения можно проверить источник?', source: 'vk'},
+        {initial: 'Л', name: 'luna', text: 'В демо — да. Реальные действия зависят от интеграции.', source: 'vk'}
       ]
     }
   };
@@ -43,32 +43,57 @@
   const controls = [...document.querySelectorAll('[data-demo-platform]')];
   const title = document.querySelector('#demoChannelTitle');
   const subtitle = document.querySelector('#demoChannelSubtitle');
-  const mark = document.querySelector('#demoChannelMark');
-  const feeds = [
-    {element: document.querySelector('#demoMessages'), mini: false},
-    {element: document.querySelector('#demoMessagesMirror'), mini: true}
-  ].filter(feed => feed.element);
+  const channelMark = document.querySelector('#demoChannelMark');
+  const feed = document.querySelector('#demoMessages');
 
-  if (!controls.length || !feeds.length) return;
+  if (!controls.length || !feed) return;
 
-  function makeMessage(rowData, mini) {
-    const [initial, name, text, platform] = rowData;
-    const row = document.createElement('div');
-    row.className = mini ? 'mini-row' : 'demo-message';
+  function makeLogo(source, className) {
+    const img = document.createElement('img');
+    img.src = platforms[source].logo;
+    img.alt = '';
+    img.className = className || '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    return img;
+  }
+
+  function renderChannelMark(key) {
+    if (!channelMark) return;
+    channelMark.replaceChildren();
+    if (key === 'all') {
+      channelMark.classList.add('channel-mark-all');
+      ['youtube', 'twitch', 'vk'].forEach(source => channelMark.append(makeLogo(source)));
+    } else {
+      channelMark.classList.remove('channel-mark-all');
+      channelMark.append(makeLogo(key));
+    }
+  }
+
+  function makeMessage(rowData, index) {
+    const row = document.createElement('article');
+    row.className = 'demo-message';
+    row.setAttribute('role', 'listitem');
+    row.style.animationDelay = `${Math.min(index, 4) * 70}ms`;
 
     const avatar = document.createElement('span');
-    avatar.className = mini ? 'mini-avatar' : 'demo-avatar';
-    avatar.textContent = initial;
+    avatar.className = 'demo-avatar';
+    avatar.textContent = rowData.initial;
+    avatar.setAttribute('aria-hidden', 'true');
 
     const content = document.createElement('div');
-    content.className = mini ? 'mini-text' : 'demo-message-content';
+    content.className = 'demo-message-content';
 
     const author = document.createElement('b');
-    author.textContent = name;
-    const message = document.createTextNode(` ${text}`);
-    const source = document.createElement('small');
-    source.className = mini ? 'mini-source' : 'demo-source';
-    source.textContent = platform;
+    author.textContent = rowData.name;
+    const message = document.createElement('span');
+    message.className = 'message-text';
+    message.textContent = ` ${rowData.text}`;
+
+    const source = document.createElement('span');
+    source.className = 'message-source';
+    source.append(makeLogo(rowData.source));
+    source.append(document.createTextNode(platforms[rowData.source].label));
 
     content.append(author, message, source);
     row.append(avatar, content);
@@ -76,33 +101,23 @@
   }
 
   function render(key) {
-    const item = samples[key] || samples.all;
+    const selected = samples[key] ? key : 'all';
+    const item = samples[selected];
 
     controls.forEach(control => {
-      const selected = control.dataset.demoPlatform === key;
-      if (control.hasAttribute('aria-pressed')) {
-        control.setAttribute('aria-pressed', String(selected));
-      }
-      control.classList.toggle('active', selected);
+      const isSelected = control.dataset.demoPlatform === selected;
+      control.classList.toggle('is-selected', isSelected);
+      control.setAttribute('aria-pressed', String(isSelected));
     });
 
     if (title) title.textContent = item.title;
     if (subtitle) subtitle.textContent = item.subtitle;
-    if (mark) {
-      mark.textContent = item.mark;
-      mark.className = `demo-channel-mark ${item.markClass}`;
-    }
-
-    feeds.forEach(({element, mini}) => {
-      element.replaceChildren(...item.rows.map(row => makeMessage(row, mini)));
-    });
+    renderChannelMark(selected);
+    feed.replaceChildren(...item.rows.map(makeMessage));
   }
 
   controls.forEach(control => {
-    const activate = () => render(control.dataset.demoPlatform);
-    control.addEventListener('click', activate);
-    control.addEventListener('mouseenter', activate);
-    control.addEventListener('focus', activate);
+    control.addEventListener('click', () => render(control.dataset.demoPlatform));
   });
 
   render('all');

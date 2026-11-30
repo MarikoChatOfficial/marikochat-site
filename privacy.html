@@ -3,20 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b0912">
+  <meta name="theme-color" content="#080b2a">
   <meta name="description" content="Предварительное уведомление о данных и конфиденциальности MarikoChat 1.9.132.">
   <title>Конфиденциальность — MarikoChat 1.9.132</title>
   <link rel="icon" href="logo.png">
   <link rel="stylesheet" href="site.css">
 </head>
-<body>
-  <video class="scene-video" autoplay muted loop playsinline aria-hidden="true"><source src="sakura-background.mp4" type="video/mp4"></video>
+<body class="privacy-page">
+  <div class="scene-media" aria-hidden="true">
+    <video class="scene-video is-active" data-scene-video muted playsinline preload="metadata" poster="auth-background130.jpg"><source src="auth-animation130.mp4" type="video/mp4"></video>
+    <video class="scene-video" data-scene-video muted playsinline preload="metadata" poster="auth-background130.jpg"><source src="auth-animation130.mp4" type="video/mp4"></video>
+  </div>
   <div class="scene-shade" aria-hidden="true"></div>
   <main class="wrap privacy-wrap">
     <a class="privacy-back" href="index.html">← MarikoChat</a> · <a href="privacy-en.html" lang="en">English</a>
     <h1>Конфиденциальность</h1>
     <p class="microcopy">Предварительное уведомление для текущей сборки 1.9.132 · обновлено 4 ноября 2026 года</p>
     <div class="privacy-note"><b>Область действия.</b> Ссылка на установщик MarikoChat.exe проверена: размер 264,584,192 байта, SHA-256 совпадает с проверенной сборкой 1.9.132. Полный аудит сетевых обращений и поведения всех функций на Windows не завершён. Не подключайте аккаунты с чувствительными данными. Этот текст не заявляет об одобрении MarikoChat Google, YouTube, Twitch или VK и не является заверением о соответствии их правилам.</div>
+    <div class="privacy-brands" aria-label="Площадки, упомянутые в уведомлении">
+      <span><img src="brand-assets/youtube-play.png" alt="">YouTube</span>
+      <span><img src="brand-assets/twitch-glitch-white.svg" alt="">Twitch</span>
+      <span><img src="brand-assets/vk-video-live-icon.png" alt="">VK Video Live</span>
+    </div>
 
     <h2>Какие данные могут обрабатываться</h2>
     <p>При подключении чатов приложение может получать видимые сообщения и связанные с ними сведения: идентификаторы площадки, канала или трансляции, идентификаторы и имена авторов, текст и отметки времени. Выбранные функции могут также обрабатывать результат запрошенного действия. Точный набор зависит от площадки, её API, выданных разрешений и включённых модулей.</p>
@@ -37,5 +45,6 @@
     <p>По вопросам конфиденциальности и локальных данных: <a href="mailto:marikochatofficial@gmail.com">marikochatofficial@gmail.com</a>.</p>
     <p class="privacy-footer"><a href="index.html">На главную</a> · <a href="en.html" lang="en">English homepage</a></p>
   </main>
+  <script src="site-ui.js" defer></script>
 </body>
 </html>
